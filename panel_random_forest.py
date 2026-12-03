@@ -12,9 +12,9 @@ Feature Matrix (X_{i,t}) per country i at time t:
 - Country One-Hot Dummies: n_iso columns (capturing country fixed effects).
 - Target Lags: L columns representing T(v_target)_{i, t-1} ... T(v_target)_{i, t-L}.
 - Auxiliary Lags: L columns per auxiliary variable in resolve_inputs(v, input_mode).
-
-    *(Note: Raw 'year' features are omitted to prevent structural extrapolation failures 
-    in tree leaves during out-of-sample forecasting).*
+- Calendar Year: 1 column, the year t (when forecasting: last observed year + h).
+    Trees cannot extrapolate, so any year after the training sample falls into the
+    leaves of the latest years: the year acts as a regime / recency indicator, not a trend.
 
 Target Variable (y):
     - T(v_target)_{i, t} (canonical transformed space).

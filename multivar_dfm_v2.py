@@ -9,10 +9,10 @@ pca_country_v2.py, except t-stat screening, which is infeasible with
 thousands of panel-wide candidates per target.
 
 Model (transformed space, cell (i,v), year t):
-    x_{i,v,t} = mu_{i,v} + lambda_{i,v}' F_t + e_{i,v,t}
+    x_{i,v,t} = mu_{i,v} + sigma_{i,v} lambda_{i,v}' F_t + e_{i,v,t}
     F_{k,t}   = c_k + phi_k F_{k,t-1} + eta_{k,t}          k = 1..K
-    e_{i,v,t} = rho_{i,v} e_{i,v,t-1} + eps_{i,v,t}
-    [optional] G_t = c_G + phi_G G_{t-1} + xi_t            aggregate of target var
+    e_{i,v,t} = a_{i,v} + rho_{i,v} e_{i,v,t-1} [+ gamma_{i,v} G_{t-1}] + eps_{i,v,t}
+    [optional] G_t = c_G + phi_G G_{t-1} + xi_t            aggregate of the variable
 
 Design: grid (2 x 5 x 2 x 1 = 20 instances):
     input_mode   in {curated, all}
@@ -33,26 +33,28 @@ y_{T+h} = y_T * exp(sum_{s<=h} xhat_{T+s}).
 
 Estimation: (all steps use data t <= cutoff T only)
 1. Transform: x_{i,v,t} = T_v(y_{i,v,t}).
-2. Panel:     wide X (T x N|V|); cell means mu_{i,v} from observed data;
-              missing -> mu; centre: Xtilde = X - mu.
-3. Factors:   PCA/SVD of Xtilde -> F = sqrt(T) U_{1:K}, normalised
-              F'F/T = I_K.
-4. Loadings:  Lambda = Xtilde' F / T  (OLS of each cell on F).
-5. Idio:      e_{i,v,t} = x_{i,v,t} - mu_{i,v} - lambda_{i,v}' F_t.
-6. Dynamics:  OLS AR(1) per factor F_k (with intercept) and per
-              idiosyncratic e_{i,v} (no intercept); |phi|, |rho| < 1.
-7. Aggregate (factor_aug != none), via global_features.precompute:
-              G_t = sum_{j in S} w_{j,t} x_{j,v*,t}
+2. Panel:     wide X (T x N|V|), years with >= min_cells_per_year observed
+              cells, cells observed in >= min_col_coverage of the years;
+              cell means mu_{i,v} and sds sigma_{i,v} from observed data;
+              standardise Z = (X - mu) / sigma (standardize=True), missing -> 0.
+3. Factors:   sklearn PCA of Z -> scores F (T x K) and loadings lambda
+              (the unit-length principal axes).
+4. Idio:      e_{i,v,t} = x_{i,v,t} - mu_{i,v} - sigma_{i,v} lambda_{i,v}' F_t.
+5. Dynamics:  OLS AR(1) WITH intercept for every factor F_k and every
+              idiosyncratic e_{i,v} (ARX(1) with G_{t-1} when factor_aug is
+              on); phi and rho are clipped to [-max_ar_root, max_ar_root]
+              (default 0.98).
+6. Aggregate (factor_aug != none), via global_features.precompute:
+              G_t = sum_{j in S} w_{j,t} x_{j,v,t}
               S = region(i) or all countries;
-              w = 1/|S| (eq) or lagged GDP shares (gdp);
+              w = 1/|S| (eq) or nominal-USD GDP shares of the same year (gdp);
               OLS AR(1) on G_t.
 
 Forecast:  (h = 1..H, iterated from origin T)
-    Fhat_{k,T+h} = c_k (1 - phi_k^h)/(1 - phi_k) + phi_k^h F_{k,T}
-    ehat_{T+h}   = rho^h e_T
-    delta_{T+h}  = Ghat_{T+h} - mean(G)        (0 if factor_aug = none)
-    xhat_{i,v*,T+h} = mu_{i,v*} + delta_{T+h}
-                      + lambda_{i,v*}' Fhat_{T+h} + ehat_{i,v*,T+h}
+    Fhat_{k,T+h} = c_k + phi_k Fhat_{k,T+h-1}                 (Fhat_{k,T} = F_{k,T})
+    ehat_{T+h}   = a + rho ehat_{T+h-1} + gamma Ghat_{T+h-1}  (gamma = 0 if factor_aug = none)
+    Ghat         = observed G, then its AR(1) forecast
+    xhat_{i,v*,T+h} = mu_{i,v*} + sigma_{i,v*} lambda_{i,v*}' Fhat_{T+h} + ehat_{i,v*,T+h}
 then back-transform with T_{v*}^{-1}.
 
 REFERENCES
