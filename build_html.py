@@ -177,7 +177,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px
 h1{font-family:var(--cond);font-size:28px;margin:0;letter-spacing:.01em;text-wrap:balance}
 h2{font-family:var(--cond);font-size:18px;margin:0 0 4px;text-wrap:balance}
 h3{font-family:var(--cond);font-size:14px;margin:0}
-.lede{color:var(--muted);max-width:80ch;margin:6px 0 0}
+.lede{color:var(--muted);margin:6px 0 0}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .controls{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
 .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
@@ -215,7 +215,7 @@ td.mdesc span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
 td.mname b{font-family:var(--mono);font-weight:500}
 td.mname span{display:block;font-size:12px;color:var(--muted)}
 .na{color:var(--muted)}
-.note{color:var(--muted);font-size:13px;max-width:86ch;margin:0 0 10px}
+.note{color:var(--muted);font-size:13px;margin:0 0 10px}
 .explain{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));margin-bottom:12px}
 .explain .card{padding:12px 14px}
 .explain p{margin:4px 0 0;font-size:13px;color:var(--muted)}
