@@ -7,7 +7,6 @@ Pick a country, a variable and 3 of the 10 leaderboard models. The page shows
     the 2026-27 forecast of model A, B or C
   - fan charts for every major macro variable of one country
   - the ranking of the 10 models for that country and variable
-  - how the 10 models were chosen from the 30 candidates
 
 Fan charts: the bands are the 30%, 60% and 90% quantiles of the model's own absolute
 forecast errors for that country, variable and horizon, from forecasts made at origins
@@ -20,8 +19,6 @@ This follows central-bank practice of sizing forecast ranges by past forecast er
 from __future__ import annotations
 
 import json
-import os
-
 import numpy as np
 import pandas as pd
 
@@ -113,17 +110,11 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
     data_rows = [{"label": VAR_LABEL[v], "source": sources.get(v, ""), "tcode": tcodes.get(v),
                   "first": int(r["first"]), "last": int(r["last"]), "countries": int(r["countries"])}
                  for v in variables[1:] for r in cover[cover.variable == v].to_dict("records")]
-    sel_path = os.path.join(os.path.dirname(path), "model_selection.csv")
-    sel = []
-    if os.path.exists(sel_path):
-        t = pd.read_csv(sel_path)
-        sel = [[r.model, r.category, _sig(r.score, 4), _sig(r.U2_oos_h1, 4), _sig(r.U2_oos_h2, 4),
-                bool(r.kept), r.reason if isinstance(r.reason, str) else ""] for r in t.itertuples()]
     payload = {"S": S, "A": act, "F": F, "P": P, "Q": _fan_widths(errors, mi, rw),
                "models": models + [rw], "nModels": len(models), "default": default, "info": info,
                "variables": variables, "vlabel": VAR_LABEL, "unit": UNIT, "levels": sorted(LEVELS),
                "countries": countries, "cname": {**COUNTRY, ALL_C: ALL_C}, "data": data_rows,
-               "sel": sel, "fan": {"from": FAN_FROM, "minN": FAN_MIN_N, "p": list(FAN_P)},
+               "fan": {"from": FAN_FROM, "minN": FAN_MIN_N, "p": list(FAN_P)},
                "ins": [int(min(ins)), int(max(ins))], "oos": [int(min(oos)), int(max(oos))],
                "cutoff": int(max(oos)) + 1}
     html = TEMPLATE.replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":")))
@@ -288,8 +279,6 @@ tr.drop td{color:var(--muted)}
     <div class="card scroll"><table id="rank" class="rank"></table></div>
   </section>
 
-  <section class="card" id="selbox"></section>
-
   <section class="card" style="padding:14px 16px">
     <h2>How to read the measures</h2>
     <p class="note"><b>RMSE</b> root mean squared error and <b>MAE</b> mean absolute error: level variables in % (100·log of forecast over outturn), rates in percentage points (pp). RMSE squares the errors, so a few large misses weigh more than in MAE. <b>MAPE</b> median absolute percentage error, the miss as a share of the outturn (rates only where |outturn| ≥ 0.5). <b>Theil U2</b> RMSE relative to the no-change forecast on the same cases; below 1 beats it. <b>DA</b> directional (sign) accuracy, the share of forecasts that get the direction of change right; 0.5 is a coin flip. Shaded cell = best of the three models. Lower is better except for DA. Single-country scores rest on few forecasts (about 10 out-of-sample per horizon), so read them with care. <b>All variables (median)</b>: the median of the per-variable scores, because the variables have different units.</p>
@@ -323,7 +312,7 @@ if(st.gm==null || st.gm<0 || st.gm>=D.nModels) st.gm = st.picks[0];
 document.getElementById("eyebrow").textContent = `Forecast Factory · model evaluation · cut-off ${D.cutoff}`;
 const nCat = new Set(Object.values(D.info).map(x => x.cat)).size;
 document.getElementById("lede").textContent =
- `${D.nModels} models: the best specification of each of ${nCat} model families plus the next-best ones${D.sel.length ? `, chosen from ${D.sel.length} candidates` : ""}. All are estimated on the same panel of ${D.countries.length-1} countries (World Bank, IMF, FRED; from 1960 where available) and re-estimated at every forecast origin with data up to that year only. In-sample: origins ${D.ins[0]}–${D.ins[1]}. Out-of-sample: origins ${D.oos[0]}–${D.oos[1]}, scored against outturns up to ${D.cutoff}. Fan charts show the ${D.cutoff+1}–${D.cutoff+2} forecasts with ranges sized by each model's past errors.`;
+ `${D.nModels} models: the best specification of each of ${nCat} model families plus the next-best ones. All are estimated on the same panel of ${D.countries.length-1} countries (World Bank, IMF, FRED; from 1960 where available) and re-estimated at every forecast origin with data up to that year only. In-sample: origins ${D.ins[0]}–${D.ins[1]}. Out-of-sample: origins ${D.oos[0]}–${D.oos[1]}, scored against outturns up to ${D.cutoff}. Fan charts show the ${D.cutoff+1}–${D.cutoff+2} forecasts with ranges sized by each model's past errors.`;
 
 const fill = (id, opts, val) => { const s=document.getElementById(id);
   s.innerHTML = opts.map(([v,l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(""); s.value = val; return s; };
@@ -552,17 +541,6 @@ function rank(){
   t.innerHTML = h + "</tbody>";
 }
 
-function selection(){
-  const box = document.getElementById("selbox");
-  if(!D.sel.length){ box.remove(); return; }
-  const k = D.sel.filter(r => r[5]).length;
-  let h = `<details><summary>How the ${k} models were chosen from ${D.sel.length} candidates</summary>
-    <p class="note" style="margin-top:8px">Score = out-of-sample Theil U2 (all countries, median over variables), averaged over the 1- and 2-year horizons. The best specification of each model family is kept, then the next-best specifications up to ${k} models, at most two per family. Rerun with <code>python evaluate_models.py --all</code> and <code>python select_models.py</code>.</p>
-    <div class="scroll"><table><thead><tr><th>Specification</th><th style="text-align:left">Family</th><th>Score</th><th>U2 h=1</th><th>U2 h=2</th><th style="text-align:left">Kept</th></tr></thead><tbody>`;
-  D.sel.forEach(([m,c,s,u1,u2,kept,why]) => h += `<tr class="${kept?"kept":"drop"}"><td>${kept?`<b>${esc(m)}</b>`:esc(m)}</td><td style="text-align:left">${esc(c)}</td><td class="num">${fmt(s,3)}</td><td class="num">${fmt(u1,3)}</td><td class="num">${fmt(u2,3)}</td><td style="text-align:left">${kept?esc(why):"–"}</td></tr>`);
-  box.innerHTML = h + "</tbody></table></div></details>";
-}
-
 function render(){
   try{localStorage.setItem("ffl3", JSON.stringify(st));}catch(e){}
   pressed("horizon", st.h);
@@ -575,7 +553,6 @@ function render(){
 }
 document.getElementById("data").innerHTML = `<thead><tr><th>Variable</th><th style="text-align:left">Source</th><th>FRED-MD tcode</th><th>From</th><th>To</th><th>Countries</th></tr></thead><tbody>` +
   D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.source)}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td><td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
-selection();
 render();
 </script>
 </body></html>
