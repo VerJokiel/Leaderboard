@@ -1,14 +1,54 @@
 # Leaderboard
 
-Leaderboard for chosen models: 30 specifications from the model files in this repo, evaluated on
-one panel with five error measures and shown in an interactive HTML matrix (pick 3 of 30).
+Leaderboard for chosen models: 10 specifications, the best of each model family, picked from 30
+candidates in this repo. All are evaluated on one panel with five error measures and shown in an
+interactive HTML page: error matrix (pick 3 of 10), forecasts against outturns, and fan charts for
+the 2026–27 forecasts of every major macro variable.
+
+## The 10 models (12.2026)
+
+Score = out-of-sample Theil U2 (origins 2015–2024, all countries, median over variables), averaged
+over the 1- and 2-year horizons; below 1 beats the no-change forecast. The best specification of
+each of the 7 families is kept, plus the next-best ones up to 10, at most two per family
+(`select_models.py`, full table in `results/model_selection.csv`).
+
+| Family | Kept specification | Score | Why kept |
+|---|---|---|---|
+| Random forest | Random forest L3, depth 5 | 1.006 | best in family |
+| Ridge | Ridge L1 a10, financial block | 1.014 | best in family |
+| Ridge | Ridge L3, real block | 1.015 | next best overall |
+| LASSO | LASSO L1 a0.1, all inputs | 1.021 | best in family |
+| Panel AR | Panel AR(2), 20y window | 1.026 | best in family |
+| Random forest | Random forest L1, depth 5 | 1.033 | next best overall |
+| Panel AR | Panel AR(3) + country FE | 1.037 | next best overall |
+| Panel PCA | Panel PCA K=1, 20y window | 1.067 | best in family |
+| DFM | DFM K=1, core block | 1.100 | best in family |
+| Country PCA | Country PCA screened + region | 1.148 | best in family |
+
+Dropped (20): the other Panel AR lag/window variants, Ridge real L1 / real 20y / full block, the
+other four LASSO input sets, Random forest all-inputs depth 10 and 20y window, four Panel PCA
+variants, DFM K=2 and DFM + global aggregate, Country PCA K=1 direct and K=2 iterated.
+
+Caveat: the selection uses the same 2015–2024 window the page reports, so the kept models' scores
+are slightly flattering. A cleaner split would select on the in-sample window and report the
+hold-out; see the pipeline ideas.
+
+## Fan charts
+
+Ranges around the 2026 and 2027 forecasts are the 30%, 60% and 90% quantiles of the model's own
+absolute forecast errors for that country, variable and horizon (forecasts made 2005–2024).
+With fewer than 8 errors for a country the errors of all countries are pooled. Level variables:
+point × exp(±q/100); rates: point ± q. This is the central-bank way of sizing ranges from past
+forecast errors (ECB staff projection ranges, Riksbank and Norges Bank fan charts).
 
 ## Run
 
 ```bash
 pip install numpy pandas scikit-learn linearmodels
-python evaluate_models.py           # full run (~30 min on 2 cores); downloads data on first run
+python evaluate_models.py           # full run of the 10 models (~6 min on 2 cores); downloads data on first run
 python evaluate_models.py --quick   # 3 origins per sample, smoke test
+python evaluate_models.py --rescore # no estimation: rescore results/forecasts.csv, rebuild the page
+python evaluate_models.py --all     # all 30 candidates, then: python select_models.py
 ```
 
 Open `[results/leaderboard.html](https://verjokiel.github.io/Leaderboard/)` in a browser.

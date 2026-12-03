@@ -1,3 +1,4 @@
+30-candidate run (now: python evaluate_models.py --all)
 panel: 20 countries, 12 variables, 1954-2025; 30 models x 36 origins
   [ 1/30] Panel AR(1) + country FE            14418 forecasts, 0 failed origins,    20s
   [ 2/30] Panel AR(2) + country FE            14322 forecasts, 0 failed origins,    21s
@@ -61,3 +62,18 @@ LASSO curated + global factors 2.138 1.347 3.965   1.050 0.652 1827.0
  Country PCA K=2 all, iterated 3.580 2.211 3.816   1.135 0.653 2057.0
        Country PCA K=1, direct 5.233 2.603 4.121   1.135 0.652 2059.0
    Panel PCA K=1 + global agg. 5.600 2.667 5.349   1.390 0.678 1397.0
+
+Leaderboard, 10 models (python evaluate_models.py --rescore)
+panel: 20 countries, 12 variables, 1954-2025; 10 models x 36 origins
+                        model  RMSE   MAE  MAPE  TheilU    DA      n
+      Panel AR(2), 20y window 2.204 1.426 3.899   0.975 0.664 2069.0
+Ridge L1 a10, financial block 2.260 1.477 4.493   0.996 0.653 1887.0
+      No-change (random walk) 3.511 2.764 6.264   1.000   NaN 2070.0
+    Random forest L3, depth 5 2.680 1.622 4.252   1.001 0.662 1825.0
+     Panel AR(3) + country FE 3.424 2.135 3.730   1.007 0.667 2068.0
+    Random forest L1, depth 5 2.749 1.811 3.672   1.015 0.652 1827.0
+         Ridge L3, real block 2.608 1.713 4.510   1.020 0.646 2061.0
+    LASSO L1 a0.1, all inputs 2.531 1.522 4.354   1.028 0.648 1387.0
+          DFM K=1, core block 3.242 1.928 4.235   1.030 0.735  928.0
+    Panel PCA K=1, 20y window 1.989 1.317 3.759   1.031 0.665 1668.0
+Country PCA screened + region 3.842 2.302 4.118   1.094 0.651 2059.0

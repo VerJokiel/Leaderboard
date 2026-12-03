@@ -1,4 +1,9 @@
-"""Evaluate 30 forecasting model specifications from this repository on one macro panel.
+"""Evaluate the leaderboard models (10 of 30 candidate specifications) on one macro panel.
+
+Model set   ALL_SPECS holds the 30 candidate specifications. SELECTED keeps the best
+            specification of every model category plus the next-best ones, 10 in all
+            (rule and scores: select_models.py, results/model_selection.csv).
+            `--all` evaluates all 30 again, e.g. to redo the selection after a change.
 
 Pipeline
   1. DATA      World Bank WDI, IMF WEO and FRED (OECD/BIS), 20 countries, from 1960 where
@@ -19,10 +24,13 @@ Pipeline
                Theil U2  RMSE(model) / RMSE(no-change forecast) on the same cases; < 1 beats it
                DA        directional accuracy: share of forecasts with the right sign of change
   6. OUTPUT    results/forecasts.csv, results/scores.csv, results/final_forecasts.csv,
-               results/leaderboard.html (pick 3 of the 30 models, see their scores side by side)
+               results/leaderboard.html (pick 3 of the 10 models, see their scores side by side,
+               fan charts for 2026-27), copied to docs/ for GitHub Pages
 
-Run:  python evaluate_models.py            (full run; uses all CPU cores)
+Run:  python evaluate_models.py            (full run of the 10 leaderboard models; all CPU cores)
       python evaluate_models.py --quick    (3 origins per sample, for a smoke test)
+      python evaluate_models.py --rescore  (no estimation: rescore results/forecasts.csv, rebuild page)
+      python evaluate_models.py --all      (all 30 candidates; then python select_models.py)
 """
 from __future__ import annotations
 
@@ -30,6 +38,7 @@ import argparse
 import json
 import logging
 import os
+import shutil
 import sys
 import time
 import traceback
@@ -56,9 +65,9 @@ OUT = os.path.join(HERE, "results")
 REAL, FIN, FULL = (("rGDP", "CPI", "unemp"), ("rGDP", "CPI", "strate", "ltrate", "USDfx"),
                    ("rGDP", "CPI", "strate", "USDfx", "unemp", "M2", "gen_govdebt_GDP", "CA_GDP"))
 
-# 30 specifications: (module, class, kwargs, short label). Chosen to span each file's
+# 30 candidate specifications: (module, class, kwargs, short label). Chosen to span each file's
 # PARAM_GRID along the dimensions that matter (lags, penalty, inputs, factors, window).
-SPECS = [
+ALL_SPECS = [
     ("panel_ar_country_fe", "PanelAR", dict(p=1), "Panel AR(1) + country FE"),
     ("panel_ar_country_fe", "PanelAR", dict(p=2), "Panel AR(2) + country FE"),
     ("panel_ar_country_fe", "PanelAR", dict(p=3), "Panel AR(3) + country FE"),
@@ -90,6 +99,26 @@ SPECS = [
     ("pca_country_v2", "PCACountryV3", dict(input_mode="curated", K=1, tstat_screen=True, factor_aug="region_gdp", method="direct"), "Country PCA screened + region"),
     ("pca_country_v2", "PCACountryV3", dict(input_mode="all", K=2, method="iterated"), "Country PCA K=2 all, iterated"),
 ]
+CATEGORY = {
+    "panel_ar_country_fe": "Panel AR", "panel_ridge_multivar": "Ridge",
+    "panel_lasso_targeted": "LASSO", "panel_random_forest": "Random forest",
+    "pca_panel_v2": "Panel PCA", "multivar_dfm_v2": "DFM", "pca_country_v2": "Country PCA",
+}
+# Leaderboard models, from select_models.py (out-of-sample Theil U2, h = 1 and 2, on the
+# 30-candidate run): best specification per category + next best, at most 2 per category.
+SELECTED = [
+    "Random forest L3, depth 5",          # best Random forest
+    "Ridge L1 a10, financial block",      # best Ridge
+    "Ridge L3, real block",               # next best overall
+    "LASSO L1 a0.1, all inputs",          # best LASSO
+    "Panel AR(2), 20y window",            # best Panel AR
+    "Random forest L1, depth 5",          # next best overall
+    "Panel AR(3) + country FE",           # next best overall
+    "Panel PCA K=1, 20y window",          # best Panel PCA
+    "DFM K=1, core block",                # best DFM
+    "Country PCA screened + region",      # best Country PCA
+]
+SPECS = [s for s in ALL_SPECS if s[3] in SELECTED]
 RW = "No-change (random walk)"
 ALL_C, ALL_VARS = "All countries", "All variables (median)"
 COLS = ["ISO3", "year", "variable", "horizon", "point", "lower", "upper"]
@@ -120,11 +149,10 @@ def no_change(panel, origin):
                          for r in last.itertuples() for h in HORIZONS], columns=COLS)
 
 
-def run_spec(i, origins, panel):
+def run_spec(spec, origins, panel):
     """Fit + forecast one specification at every origin. Runs in a worker process."""
     warnings.filterwarnings("ignore")
     logging.disable(logging.CRITICAL)
-    spec = SPECS[i]
     out, fails, t0 = [], [], time.time()
     for T in origins:
         try:
@@ -203,9 +231,14 @@ def main():
     ap.add_argument("--quick", action="store_true", help="3 origins per sample (smoke test)")
     ap.add_argument("--rescore", action="store_true",
                     help="skip estimation: rescore results/forecasts.csv and rebuild the page")
+    ap.add_argument("--all", action="store_true",
+                    help="evaluate all 30 candidate specifications (input for select_models.py)")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
+    global SPECS
+    if args.all:
+        SPECS = ALL_SPECS
 
     panel = load_panel()
     ins, oos = list(IN_SAMPLE), list(OUT_SAMPLE)
@@ -215,16 +248,21 @@ def main():
     print(f"panel: {panel.ISO3.nunique()} countries, {panel.variable.nunique()} variables, "
           f"{panel.year.min()}-{panel.year.max()}; {len(SPECS)} models x {len(origins)} origins")
 
-    if args.rescore:
+    if args.rescore:                     # keeps only the models in SPECS (+ no-change)
+        keep = {s[3] for s in SPECS}
         fc = pd.read_csv(os.path.join(OUT, "forecasts.csv"))
+        fc = fc[fc.model.isin(keep | {RW})]
+        fc.to_csv(os.path.join(OUT, "forecasts.csv"), index=False)
         ins = sorted(fc.loc[fc["sample"] == "In-sample", "origin"].unique())
         oos = sorted(fc.loc[fc["sample"] == "Out-of-sample", "origin"].unique())
-        log_rows = pd.read_csv(os.path.join(OUT, "model_run_log.csv")).to_dict("records")
-        return finish(fc, panel, ins, oos, log_rows)
+        log = pd.read_csv(os.path.join(OUT, "model_run_log.csv"))
+        log = log[log.model.isin(keep)].copy()
+        log["category"] = log.file.str.replace(".py", "", regex=False).map(CATEGORY)
+        return finish(fc, panel, ins, oos, log.to_dict("records"))
 
     parts, log_rows = [], []
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(run_spec, i, origins, panel): i for i in range(len(SPECS))}
+        futs = {ex.submit(run_spec, SPECS[i], origins, panel): i for i in range(len(SPECS))}
         for fut in as_completed(futs):
             i = futs[fut]
             try:
@@ -232,7 +270,8 @@ def main():
             except Exception:                                    # noqa: BLE001
                 df, fails, secs, name = pd.DataFrame(), [traceback.format_exc(limit=2)], 0, "?"
             parts.append(df)
-            log_rows.append({"model": SPECS[i][3], "file": SPECS[i][0] + ".py", "class": SPECS[i][1],
+            log_rows.append({"model": SPECS[i][3], "category": CATEGORY[SPECS[i][0]],
+                             "file": SPECS[i][0] + ".py", "class": SPECS[i][1],
                              "spec_name": name, "params": json.dumps(SPECS[i][2], default=str),
                              "forecasts": len(df), "failed_origins": len(fails),
                              "first_error": fails[0] if fails else "", "seconds": round(secs, 1)})
@@ -258,8 +297,15 @@ def finish(fc, panel, ins, oos, log_rows):
     meta.to_csv(os.path.join(OUT, "model_run_log.csv"), index=False)
 
     from build_html import build_html
-    build_html(sc, meta, panel, final, ev, os.path.join(OUT, "leaderboard.html"),
+    page = os.path.join(OUT, "leaderboard.html")
+    build_html(sc, meta, panel, final, ev, page,
                ins=ins, oos=oos, sources=SOURCE, tcodes={v: TCODE[transformation(v)] for v in TARGETS})
+    # GitHub Pages copy (https://verjokiel.github.io/Leaderboard/ serves docs/)
+    docs = os.path.join(HERE, "docs")
+    os.makedirs(os.path.join(docs, "results"), exist_ok=True)
+    shutil.copyfile(page, os.path.join(docs, "index.html"))
+    for f in ["final_forecasts.csv", "model_run_log.csv", "scores.csv"]:
+        shutil.copyfile(os.path.join(OUT, f), os.path.join(docs, "results", f))
     o = sc[(sc["sample"] == "Out-of-sample") & (sc.variable == ALL_VARS) & (sc.ISO3 == ALL_C) & (sc.horizon == 1)]
     print(o.sort_values("TheilU")[["model", "RMSE", "MAE", "MAPE", "TheilU", "DA", "n"]]
           .round(3).to_string(index=False))
