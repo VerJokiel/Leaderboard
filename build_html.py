@@ -328,7 +328,6 @@ tr.drop td{color:var(--muted)}
     <p class="note">Transformation codes follow FRED-MD (McCracken &amp; Ng 2016): 1 = level, 2 = first difference, 5 = log difference. Models forecast the transformed series and map forecasts back to original units before scoring.</p>
     <div class="card" id="refreshbox" style="padding:12px 14px;margin-bottom:12px"></div>
     <div class="card scroll"><table id="data"></table></div>
-    <div id="fillbox"></div>
   </section>
 </div>
 
@@ -616,16 +615,6 @@ function refreshBox(){
   if(R.sources.length) h += `<div class="scroll"><table><thead><tr><th>Source</th><th>Downloaded</th><th>Source's own last update</th><th>Rows</th></tr></thead><tbody>` +
     R.sources.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${esc(fdate(x.downloaded))}</td><td class="num">${x.updated ? esc(fdate(x.updated)) : '<span class="na">not published by the source</span>'}</td><td class="num">${x.rows ?? "–"}</td></tr>`).join("") + `</tbody></table></div>`;
   b.innerHTML = h;
-  const srcLink = s => s.startsWith("FRED ") ? ext("https://fred.stlouisfed.org/series/" + s.slice(5), s)
-    : s.startsWith("ECB ") ? ext("https://data.ecb.europa.eu/data/datasets/BSI/" + s.slice(4).replace("BSI/", "BSI."), s) : esc(s);
-  let f = "";
-  if(D.fills.length) f += `<h3 class="sub">Filled gaps</h3><p class="note">Where the main source has no data, an official series from another release fills the years. <i>fill</i>: same concept, taken as is. <i>splice</i>: different definition, so only its growth rate extends the main series. <i>derived</i>: computed from a filled series.</p>
-    <div class="card scroll"><table><thead><tr><th>Country</th><th style="text-align:left">Variable</th><th>Years</th><th style="text-align:left">Series</th><th style="text-align:left">Method</th><th style="text-align:left">Note</th></tr></thead><tbody>` +
-    D.fills.map(([i,v,a,z,src,how,note]) => `<tr><td>${esc(D.cname[i]||i)}</td><td style="text-align:left">${esc(D.vlabel[v]||v)}</td><td class="num">${a}–${Math.min(z, D.cutoff)}</td><td style="text-align:left">${srcLink(src)}</td><td style="text-align:left">${esc(how)}</td><td style="text-align:left;white-space:normal">${esc(note)}</td></tr>`).join("") + `</tbody></table></div>`;
-  if(D.gaps.length) f += `<h3 class="sub">Still missing</h3><p class="note">Series with no data, or ending more than a year before the ${D.cutoff} cut-off. Models skip them; a gap with a series listed fills on the next refresh that reaches that source.</p>
-    <div class="card scroll"><table><thead><tr><th>Country</th><th style="text-align:left">Variable</th><th>Data until</th><th style="text-align:left">Set up to fill from</th></tr></thead><tbody>` +
-    D.gaps.map(([i,v,y,sid]) => `<tr><td>${esc(D.cname[i]||i)}</td><td style="text-align:left">${esc(D.vlabel[v]||v)}</td><td class="num">${y ?? "no data"}</td><td style="text-align:left">${sid ? srcLink((sid.startsWith("BSI/") ? "ECB " : "FRED ") + sid) : '<span class="na">no official source found yet</span>'}</td></tr>`).join("") + `</tbody></table></div>`;
-  document.getElementById("fillbox").innerHTML = f;
 }
 
 function render(){
