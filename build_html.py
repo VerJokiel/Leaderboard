@@ -25,6 +25,8 @@ import pandas as pd
 ALL_C, ALL_V = "All countries", "All variables (median)"
 LEVELS = {"CPI", "rGDP", "M2", "USDfx", "REER"}
 FAN_FROM, FAN_MIN_N, FAN_P = 2005, 8, (0.3, 0.6, 0.9)
+# where the page links the model code (the branch GitHub Pages serves)
+REPO, BRANCH = "https://github.com/VerJokiel/Leaderboard", "claude/evaluation-matrix"
 VAR_LABEL = {
     ALL_V: "All variables (median)",
     "infl": "Inflation, CPI % y/y", "CPI": "Consumer price index", "rGDP": "Real GDP",
@@ -69,7 +71,8 @@ def _fan_widths(errors: pd.DataFrame, mi: dict, rw: str) -> dict:
 
 
 def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, final: pd.DataFrame,
-               errors: pd.DataFrame, path: str, ins, oos, sources: dict, tcodes: dict) -> None:
+               errors: pd.DataFrame, path: str, ins, oos, sources: dict, tcodes: dict,
+               refresh: dict | None = None, provenance: pd.DataFrame | None = None) -> None:
     rw = "No-change (random walk)"
     o = scores[(scores["sample"] == "Out-of-sample") & (scores.variable == ALL_V)
                & (scores.ISO3 == ALL_C) & (scores.horizon == 1) & (scores.model != rw)]
@@ -101,8 +104,27 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
                 [int(r.year), _sig(r.point), int(r.horizon)])
 
     default = models[:3]
-    info = {r["model"]: {"file": r["file"], "params": r["params"], "cat": r.get("category", "")}
+    info = {r["model"]: {"file": r["file"], "params": r["params"], "cat": r.get("category", ""),
+                         "cls": r.get("class", ""), "at": str(r.get("estimated_at") or "")[:10]}
             for r in meta.to_dict("records")}
+    refresh = refresh or {}
+    src = [{"name": k, "downloaded": str(v.get("downloaded_at", ""))[:10], "rows": v.get("rows"),
+            "updated": (max(v["last_updated"].values()) if isinstance(v.get("last_updated"), dict)
+                        and v["last_updated"] else "")}
+           for k, v in refresh.get("sources", {}).items()]
+    fills = [] if provenance is None or provenance.empty else [
+        [r.ISO3, r.variable, int(r.first_year), int(r.last_year), r.source, r.method, r.note]
+        for r in provenance[provenance.method != "base"].itertuples()]
+    pending = [[x["ISO3"], x["variable"], x.get("series", ""), x.get("status", "")]
+               for x in refresh.get("supplements", []) if x.get("status") != "ok"]
+    est = sorted(x["at"] for x in info.values() if x["at"])
+    # series still missing or ending more than a year before the cut-off
+    cut = int(max(oos)) + 1
+    lastyr = panel[panel.year <= cut].groupby(["ISO3", "variable"]).year.max()
+    gaps = [[iso, v, int(lastyr[(iso, v)]) if (iso, v) in lastyr.index else None]
+            for v in VAR_LABEL if v in tcodes for iso in COUNTRY
+            if (iso, v) not in lastyr.index or lastyr[(iso, v)] < cut - 1]
+    pend = {(x[0], x[1]): x[2] for x in pending}
     variables = [ALL_V] + [v for v in VAR_LABEL if v in tcodes]
     countries = [ALL_C] + sorted({c for c in scores.ISO3 if c != ALL_C}, key=lambda c: COUNTRY.get(c, c))
     cover = (panel.groupby("variable").agg(first=("year", "min"), last=("year", "max"),
@@ -114,6 +136,11 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
                "models": models + [rw], "nModels": len(models), "default": default, "info": info,
                "variables": variables, "vlabel": VAR_LABEL, "unit": UNIT, "levels": sorted(LEVELS),
                "countries": countries, "cname": {**COUNTRY, ALL_C: ALL_C}, "data": data_rows,
+               "repo": {"blob": f"{REPO}/blob/{BRANCH}/", "raw": f"https://raw.githubusercontent.com/VerJokiel/Leaderboard/{BRANCH}/",
+                        "zip": f"{REPO}/archive/refs/heads/{BRANCH}.zip", "tree": f"{REPO}/tree/{BRANCH}"},
+               "refresh": {"checked": str(refresh.get("checked_at") or refresh.get("downloaded_at") or "")[:10],
+                           "note": refresh.get("note", ""), "sources": src},
+               "fills": fills, "pending": pending, "gaps": [g + [pend.get((g[0], g[1]), "")] for g in gaps], "estimated": est[-1] if est else "",
                "fan": {"from": FAN_FROM, "minN": FAN_MIN_N, "p": list(FAN_P)},
                "ins": [int(min(ins)), int(max(ins))], "oos": [int(min(oos)), int(max(oos))],
                "cutoff": int(max(oos)) + 1}
@@ -217,6 +244,11 @@ svg text.dl{fill:var(--fg);font-weight:500;paint-order:stroke;stroke:var(--panel
 .mini .fc b{color:var(--fg);font-family:var(--mono);font-weight:500}
 details{padding:12px 16px}
 summary{cursor:pointer;font-family:var(--cond);font-size:15px;font-weight:600}
+a{color:var(--accent)} a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.meta a,td.mname a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+pre.code{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:8px 0 0;line-height:1.55}
+button.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
+.sub{font-family:var(--cond);font-size:15px;margin:18px 0 6px}
 tr.kept td:first-child b{color:var(--accent)}
 tr.drop td{color:var(--muted)}
 </style>
@@ -280,6 +312,13 @@ tr.drop td{color:var(--muted)}
   </section>
 
   <section class="card" style="padding:14px 16px">
+    <h2>Use a model in your own code</h2>
+    <p class="note" id="usenote"></p>
+    <div class="toggles" style="margin:0"><div><span class="seglabel">Code for</span><span class="seg" id="usem"></span></div><button type="button" class="copy" id="copy">Copy code</button><span class="seglabel" id="copied" aria-live="polite"></span></div>
+    <pre class="code" id="snippet"></pre>
+  </section>
+
+  <section class="card" style="padding:14px 16px">
     <h2>How to read the measures</h2>
     <p class="note"><b>RMSE</b> root mean squared error and <b>MAE</b> mean absolute error: level variables in % (100·log of forecast over outturn), rates in percentage points (pp). RMSE squares the errors, so a few large misses weigh more than in MAE. <b>MAPE</b> median absolute percentage error, the miss as a share of the outturn (rates only where |outturn| ≥ 0.5). <b>Theil U2</b> RMSE relative to the no-change forecast on the same cases; below 1 beats it. <b>DA</b> directional (sign) accuracy, the share of forecasts that get the direction of change right; 0.5 is a coin flip. Shaded cell = best of the three models. Lower is better except for DA. Single-country scores rest on few forecasts (about 10 out-of-sample per horizon), so read them with care. <b>All variables (median)</b>: the median of the per-variable scores, because the variables have different units.</p>
   </section>
@@ -287,7 +326,9 @@ tr.drop td{color:var(--muted)}
   <section>
     <h2>Data</h2>
     <p class="note">Transformation codes follow FRED-MD (McCracken &amp; Ng 2016): 1 = level, 2 = first difference, 5 = log difference. Models forecast the transformed series and map forecasts back to original units before scoring.</p>
+    <div class="card" id="refreshbox" style="padding:12px 14px;margin-bottom:12px"></div>
     <div class="card scroll"><table id="data"></table></div>
+    <div id="fillbox"></div>
   </section>
 </div>
 
@@ -301,15 +342,18 @@ const MEAS = [
   ["DA",1,"Directional (sign) accuracy","Share of forecasts with the direction of change right. 0.5 = coin flip; higher is better."]];
 const RWI = D.models.length - 1, LEV = new Set(D.levels), MCOL = ["var(--m1)","var(--m2)","var(--m3)"];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ext = (href, text, title) => `<a href="${esc(href)}" target="_blank" rel="noopener"${title?` title="${esc(title)}"`:""}>${esc(text)}</a>`;
+const codeLink = f => f ? ext(D.repo.blob + f, f + " ↗", "Open the code on GitHub: view, copy or download it") : "";
+const fdate = d => { if(!d) return ""; const t = new Date(d + "T12:00:00Z"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"}); };
 const firstC = D.countries.find(c => c !== "All countries");
 let st = {c:"All countries", v:"All variables (median)", h:1, sample:"Out-of-sample",
-          picks:D.default.map(m => D.models.indexOf(m)), fan:0, from:2005, gc:"USA", gm:null};
+          picks:D.default.map(m => D.models.indexOf(m)), fan:0, from:2005, gc:"USA", gm:null, use:0};
 try{const s=JSON.parse(localStorage.getItem("ffl3")||"null");
   if(s && s.picks && s.picks.every(i => i>=0 && i<D.nModels) && D.countries.includes(s.c) && D.variables.includes(s.v)) st = {...st, ...s};}catch(e){}
 if(!D.countries.includes(st.gc) || st.gc==="All countries") st.gc = D.countries.includes("USA") ? "USA" : firstC;
 if(st.gm==null || st.gm<0 || st.gm>=D.nModels) st.gm = st.picks[0];
 
-document.getElementById("eyebrow").textContent = `Forecast Factory · model evaluation · cut-off ${D.cutoff}`;
+document.getElementById("eyebrow").textContent = `Forecast Factory · model evaluation · cut-off ${D.cutoff}` + (D.refresh.checked ? ` · data checked ${fdate(D.refresh.checked)}` : "");
 const nCat = new Set(Object.values(D.info).map(x => x.cat)).size;
 document.getElementById("lede").textContent =
  `${D.nModels} models: the best specification of each of ${nCat} model families plus the next-best ones. All are estimated on the same panel of ${D.countries.length-1} countries (World Bank, IMF, FRED; from 1960 where available) and re-estimated at every forecast origin with data up to that year only. In-sample: origins ${D.ins[0]}–${D.ins[1]}. Out-of-sample: origins ${D.oos[0]}–${D.oos[1]}, scored against outturns up to ${D.cutoff}. Fan charts show the ${D.cutoff+1}–${D.cutoff+2} forecasts with ranges sized by each model's past errors.`;
@@ -331,6 +375,7 @@ seg("horizon", [[1,"1 year"],[2,"2 years"]], "h");
 seg("sample", [["In-sample","In-sample"],["Out-of-sample","Out-of-sample"]], "sample");
 seg("fanm", [[0,"A"],[1,"B"],[2,"C"]], "fan", () => { st.gm = st.picks[st.fan]; });
 seg("period", [[2005,"Since 2005"],[1990,"Since 1990"]], "from");
+seg("usem", [[0,"A"],[1,"B"],[2,"C"]], "use");
 const pressed = (id, val) => document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v)===String(val)));
 
 const score = (sample, mi) => ((D.S[`${st.c}|${st.v}|${st.h}`]||{})[sample]||{})[mi];
@@ -535,10 +580,52 @@ function rank(){
   const mx = Math.max(...rk.map(x => Math.min(x.r[3],3)), 1);
   let h = `<thead><tr><th>#</th><th>Model</th><th>Category</th><th>Theil U2</th><th>RMSE</th><th>MAE</th><th>MAPE %</th><th>DA</th><th>n</th></tr></thead><tbody>`;
   rk.forEach((x,j) => { const sel = st.picks.includes(x.i), inf = D.info[x.m]||{};
-    h += `<tr><td class="num">${j+1}</td><td class="mname"><b class="${sel?"sel":""}">${esc(x.m)}</b><span>${esc(inf.file||"benchmark")}</span></td><td>${esc(inf.cat||"Benchmark")}</td>
+    h += `<tr><td class="num">${j+1}</td><td class="mname"><b class="${sel?"sel":""}">${esc(x.m)}</b><span>${inf.file ? codeLink(inf.file) + " · " + ext(D.repo.raw + inf.file, "raw file", "Plain Python file, to save with right-click → Save link as") : "benchmark"}</span></td><td>${esc(inf.cat||"Benchmark")}</td>
       <td class="num">${fmt(x.r[3],3)}<span class="bar" style="width:${Math.round(60*Math.min(x.r[3],3)/mx)}px"></span></td>
       <td class="num">${fmt(x.r[0],0)}</td><td class="num">${fmt(x.r[1],1)}</td><td class="num">${fmt(x.r[2],2)}</td><td class="num">${fmt(x.r[4],4)}</td><td class="num">${x.r[5]}</td></tr>`; });
   t.innerHTML = h + "</tbody>";
+}
+
+function useCode(){
+  pressed("usem", st.use);
+  const m = D.models[st.picks[st.use]], inf = D.info[m] || {}, mod = (inf.file||"").replace(/\.py$/, "");
+  let kw = (inf.params || "{}").replace(/\btrue\b/g, "True").replace(/\bfalse\b/g, "False").replace(/\bnull\b/g, "None");
+  if(inf.cls === "PCACountryV3") kw = kw.replace(/}$/, ', "regions": REGIONS}').replace("{, ", "{");
+  document.getElementById("usenote").innerHTML = `Every model is one Python file with a class that has <code>fit(panel, cutoff_year)</code> and <code>predict(panel, cutoff_year, horizons)</code>. The files import helpers from <code>support/</code>, so take the whole repository: ${ext(D.repo.zip, "download it as ZIP")} or ${ext(D.repo.tree, "open it on GitHub")} and clone it. Needs Python 3.10+ with numpy, pandas, scikit-learn and linearmodels. Below: model ${"ABC"[st.use]}, ${esc(m)} (${codeLink(inf.file)}).`;
+  document.getElementById("snippet").textContent =
+`# run from the repository folder:  pip install numpy pandas scikit-learn linearmodels
+import sys; sys.path[:0] = [".", "support"]
+from fetch_data import build_panel, REGIONS
+from ${mod} import ${inf.cls}
+
+panel = build_panel()                        # official data (World Bank, IMF, FRED, ECB), cached in data_cache/
+panel = panel[panel.year <= ${D.cutoff}]
+model = ${inf.cls}(**${kw})                  # the leaderboard specification "${m}"
+model.fit(panel, ${D.cutoff})                       # estimated on data up to ${D.cutoff} only
+print(model.predict(panel, ${D.cutoff}, [1, 2]))    # forecasts for ${D.cutoff+1} and ${D.cutoff+2}`;
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const o = document.getElementById("copied");
+  try{ await navigator.clipboard.writeText(document.getElementById("snippet").textContent); o.textContent = "Copied"; }
+  catch(e){ o.textContent = "Select the code and copy it by hand"; }
+  setTimeout(() => o.textContent = "", 2500); });
+
+function refreshBox(){
+  const R = D.refresh, b = document.getElementById("refreshbox");
+  let h = `<h3>Data refresh</h3><p class="note" style="margin:4px 0 8px">Data last checked against the sources: <b>${esc(fdate(R.checked) || "unknown")}</b>${D.estimated ? ` · models last estimated: <b>${esc(fdate(D.estimated))}</b>` : ""}. ${esc(R.note||"")}</p>`;
+  if(R.sources.length) h += `<div class="scroll"><table><thead><tr><th>Source</th><th>Downloaded</th><th>Source's own last update</th><th>Rows</th></tr></thead><tbody>` +
+    R.sources.map(x => `<tr><td>${esc(x.name)}</td><td class="num">${esc(fdate(x.downloaded))}</td><td class="num">${x.updated ? esc(fdate(x.updated)) : '<span class="na">not published by the source</span>'}</td><td class="num">${x.rows ?? "–"}</td></tr>`).join("") + `</tbody></table></div>`;
+  b.innerHTML = h;
+  const srcLink = s => s.startsWith("FRED ") ? ext("https://fred.stlouisfed.org/series/" + s.slice(5), s)
+    : s.startsWith("ECB ") ? ext("https://data.ecb.europa.eu/data/datasets/BSI/" + s.slice(4).replace("BSI/", "BSI."), s) : esc(s);
+  let f = "";
+  if(D.fills.length) f += `<h3 class="sub">Filled gaps</h3><p class="note">Where the main source has no data, an official series from another release fills the years. <i>fill</i>: same concept, taken as is. <i>splice</i>: different definition, so only its growth rate extends the main series. <i>derived</i>: computed from a filled series.</p>
+    <div class="card scroll"><table><thead><tr><th>Country</th><th style="text-align:left">Variable</th><th>Years</th><th style="text-align:left">Series</th><th style="text-align:left">Method</th><th style="text-align:left">Note</th></tr></thead><tbody>` +
+    D.fills.map(([i,v,a,z,src,how,note]) => `<tr><td>${esc(D.cname[i]||i)}</td><td style="text-align:left">${esc(D.vlabel[v]||v)}</td><td class="num">${a}–${Math.min(z, D.cutoff)}</td><td style="text-align:left">${srcLink(src)}</td><td style="text-align:left">${esc(how)}</td><td style="text-align:left;white-space:normal">${esc(note)}</td></tr>`).join("") + `</tbody></table></div>`;
+  if(D.gaps.length) f += `<h3 class="sub">Still missing</h3><p class="note">Series with no data, or ending more than a year before the ${D.cutoff} cut-off. Models skip them; a gap with a series listed fills on the next refresh that reaches that source.</p>
+    <div class="card scroll"><table><thead><tr><th>Country</th><th style="text-align:left">Variable</th><th>Data until</th><th style="text-align:left">Set up to fill from</th></tr></thead><tbody>` +
+    D.gaps.map(([i,v,y,sid]) => `<tr><td>${esc(D.cname[i]||i)}</td><td style="text-align:left">${esc(D.vlabel[v]||v)}</td><td class="num">${y ?? "no data"}</td><td style="text-align:left">${sid ? srcLink((sid.startsWith("BSI/") ? "ECB " : "FRED ") + sid) : '<span class="na">no official source found yet</span>'}</td></tr>`).join("") + `</tbody></table></div>`;
+  document.getElementById("fillbox").innerHTML = f;
 }
 
 function render(){
@@ -546,13 +633,14 @@ function render(){
   pressed("horizon", st.h);
   ["A","B","C"].forEach((k,i) => { const inf = D.info[D.models[st.picks[i]]]||{};
     document.getElementById("m"+k).value = st.picks[i];
-    document.getElementById("i"+k).textContent = `${inf.cat||""} · ${inf.file||""} · ${inf.params||""}`; });
+    document.getElementById("i"+k).innerHTML = `${esc(inf.cat||"")} · ${codeLink(inf.file)} · ${esc(inf.params||"")}`; });
   document.getElementById("mtitle").textContent = `Error matrix · ${D.vlabel[st.v]} · ${D.cname[st.c]}`;
   document.getElementById("mnote").textContent = `${st.h}-year-ahead forecasts. Columns A, B and C are your three models; the no-change forecast is the benchmark that Theil U2 divides by. Each cell gives the number and, below it, what that number means; hover a cell for a full sentence.${st.c==="All countries" ? " All countries pools every country's forecast errors." : ""}`;
-  matrix(); chart(); fanGrid(); rank();
+  matrix(); chart(); fanGrid(); rank(); useCode();
 }
 document.getElementById("data").innerHTML = `<thead><tr><th>Variable</th><th style="text-align:left">Source</th><th>FRED-MD tcode</th><th>From</th><th>To</th><th>Countries</th></tr></thead><tbody>` +
   D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.source)}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td><td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
+refreshBox();
 render();
 </script>
 </body></html>

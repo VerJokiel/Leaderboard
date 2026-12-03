@@ -51,7 +51,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "support")]
 
-from fetch_data import build_panel, REGIONS, SOURCE                     # noqa: E402
+from fetch_data import build_panel, refresh_info, REGIONS, SOURCE, CACHE   # noqa: E402
 from var_classification import LEVEL_VARS, transformation, TCODE      # noqa: E402
 
 CUTOFF = 2025
@@ -274,7 +274,8 @@ def main():
                              "file": SPECS[i][0] + ".py", "class": SPECS[i][1],
                              "spec_name": name, "params": json.dumps(SPECS[i][2], default=str),
                              "forecasts": len(df), "failed_origins": len(fails),
-                             "first_error": fails[0] if fails else "", "seconds": round(secs, 1)})
+                             "first_error": fails[0] if fails else "", "seconds": round(secs, 1),
+                             "estimated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
             print(f"  [{len(log_rows):2d}/{len(SPECS)}] {SPECS[i][3]:<34} {len(df):6d} forecasts, "
                   f"{len(fails)} failed origins, {secs:5.0f}s")
     rw = pd.concat([no_change(panel, T).assign(origin=T) for T in origins], ignore_index=True)
@@ -298,8 +299,11 @@ def finish(fc, panel, ins, oos, log_rows):
 
     from build_html import build_html
     page = os.path.join(OUT, "leaderboard.html")
+    prov_path = os.path.join(CACHE, "provenance.csv")
+    prov = pd.read_csv(prov_path) if os.path.exists(prov_path) else pd.DataFrame()
     build_html(sc, meta, panel, final, ev, page,
-               ins=ins, oos=oos, sources=SOURCE, tcodes={v: TCODE[transformation(v)] for v in TARGETS})
+               ins=ins, oos=oos, sources=SOURCE, tcodes={v: TCODE[transformation(v)] for v in TARGETS},
+               refresh=refresh_info(), provenance=prov)
     # GitHub Pages copy (https://verjokiel.github.io/Leaderboard/ serves docs/)
     docs = os.path.join(HERE, "docs")
     os.makedirs(os.path.join(docs, "results"), exist_ok=True)

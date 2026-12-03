@@ -1,0 +1,130 @@
+{
+  "downloaded_at": "2026-12-03T08:15:00+00:00",
+  "note": "World Bank rows reused from the 2026-11-11 download: on 2026-12-03 WDI still reported lastupdated 2026-11-11, and the series re-checked that day matched exactly. IMF WEO and FRED re-downloaded 2026-12-03.",
+  "sources": {
+    "World Bank WDI": {
+      "downloaded_at": "2026-11-11T14:10:28+00:00",
+      "rows": 8547,
+      "last_updated": {
+        "CPI": "2026-11-11",
+        "infl": "2026-11-11",
+        "rGDP": "2026-11-11",
+        "M2": "2026-11-11",
+        "USDfx": "2026-11-11",
+        "CA_GDP": "2026-11-11",
+        "nGDP_USD": "2026-11-11",
+        "unemp": "2026-11-11"
+      },
+      "checked_at": "2026-12-03"
+    },
+    "IMF WEO": {
+      "downloaded_at": "2026-12-03T08:05:00+00:00",
+      "rows": 1643
+    },
+    "FRED": {
+      "downloaded_at": "2026-12-03T08:06:00+00:00",
+      "rows": 2400
+    }
+  },
+  "supplements": [
+    {
+      "ISO3": "MEX",
+      "variable": "ltrate",
+      "series": "IRLTLT01MXM156N",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 20,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "strate",
+      "series": "IRSTCI01BRM156N",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "strate",
+      "series": "IRSTCI01INM156N",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 59,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "ltrate",
+      "series": "INDIRLTLT01STM",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 15,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "M2",
+      "series": "MABMM301CAM189S",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 14,
+      "last_observation": "2023-10-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "M2",
+      "series": "MABMM301CHM189S",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2018-12-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "CPI",
+      "series": "CPIAUCNS",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "M2",
+      "series": "BSI/M.DE.Y.V.M30.X.1.U2.2300.Z01.E",
+      "verified": null,
+      "status": "failed: URLError"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "M2",
+      "series": "BSI/M.FR.Y.V.M30.X.1.U2.2300.Z01.E",
+      "verified": null,
+      "status": "failed: URLError"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "M2",
+      "series": "BSI/M.IT.Y.V.M30.X.1.U2.2300.Z01.E",
+      "verified": null,
+      "status": "failed: URLError"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "M2",
+      "series": "BSI/M.ES.Y.V.M30.X.1.U2.2300.Z01.E",
+      "verified": null,
+      "status": "failed: URLError"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "M2",
+      "series": "BSI/M.NL.Y.V.M30.X.1.U2.2300.Z01.E",
+      "verified": null,
+      "status": "failed: URLError"
+    }
+  ],
+  "rows": 12734
+}

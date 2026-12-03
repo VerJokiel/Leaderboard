@@ -33,6 +33,38 @@ Caveat: the selection uses the same 2015–2024 window the page reports, so the 
 are slightly flattering. A cleaner split would select on the in-sample window and report the
 hold-out; see the pipeline ideas.
 
+## Data and daily refresh
+
+`support/fetch_data.py` downloads every series from official sources (World Bank WDI, IMF WEO,
+FRED for OECD / BIS / BLS series, ECB). Where the main source has a gap, `SUPPLEMENTS` fills it
+from another official release: `fill` takes the same concept as is, `splice` borrows only the
+growth rate of a series with a different definition. Every filled value is listed in
+`data_cache/provenance.csv` and on the page.
+
+| Gap filled (Dec 2026) | Series |
+|---|---|
+| Mexico 10-year yield 2007–2025 | OECD MEI monthly (FRED IRLTLT01MXM156N) |
+| Brazil short rate 1997–2025 | OECD call-money rate (FRED IRSTCI01BRM156N) |
+| India short rate 1968–2025 | OECD call-money rate (FRED IRSTCI01INM156N) |
+| India 10-year yield 2012–2025 | OECD MEI (FRED INDIRLTLT01STM) |
+| Canada broad money 2009–2022 | OECD MEI, spliced (FRED MABMM301CAM189S) |
+| Switzerland broad money 2017–2018 | OECD MEI, spliced (FRED MABMM301CHM189S) |
+| US CPI and inflation 2025 | BLS CPI-U, spliced (FRED CPIAUCNS) |
+| Euro-area broad money (DEU, FRA, ITA, ESP, NLD) | ECB national contributions to M3: set up, fills on the first run that reaches the ECB API |
+
+Still without an official source: Brazil 10-year yield, India broad money after 2021,
+Switzerland after 2018, Canada after 2022.
+
+Daily refresh: `python refresh.py` downloads everything, runs quality gates (rows per source,
+no vanished series, no duplicates, few large revisions), writes the changes to
+`data_cache/changes/`, and re-estimates the models only if the data changed. The page shows when
+the data were last checked. To run it every day:
+
+- **GitHub Actions** (`.github/workflows/daily-refresh.yml`): copy the file to `main` (scheduled
+  workflows run only from the default branch); it refreshes `claude/evaluation-matrix` and pushes.
+- **A Claude agent**: `CLAUDE.md` is its runbook (daily refresh, review, rules, weekly
+  improvement loop as pull requests). Ideas for the self-improving part: `AUTO_FORECAST_IDEAS.md`.
+
 ## Fan charts
 
 Ranges around the 2026 and 2027 forecasts are the 30%, 60% and 90% quantiles of the model's own
@@ -44,11 +76,13 @@ forecast errors (ECB staff projection ranges, Riksbank and Norges Bank fan chart
 ## Run
 
 ```bash
-pip install numpy pandas scikit-learn linearmodels
+pip install -r requirements.txt
 python evaluate_models.py           # full run of the 10 models (~6 min on 2 cores); downloads data on first run
 python evaluate_models.py --quick   # 3 origins per sample, smoke test
 python evaluate_models.py --rescore # no estimation: rescore results/forecasts.csv, rebuild the page
 python evaluate_models.py --all     # all 30 candidates, then: python select_models.py
+python refresh.py                   # daily: refresh data, check, re-run if changed
+python support/fetch_data.py        # download the data only
 ```
 
 Open `[results/leaderboard.html](https://verjokiel.github.io/Leaderboard/)` in a browser.

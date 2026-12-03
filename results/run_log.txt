@@ -63,17 +63,27 @@ LASSO curated + global factors 2.138 1.347 3.965   1.050 0.652 1827.0
        Country PCA K=1, direct 5.233 2.603 4.121   1.135 0.652 2059.0
    Panel PCA K=1 + global agg. 5.600 2.667 5.349   1.390 0.678 1397.0
 
-Leaderboard, 10 models (python evaluate_models.py --rescore)
+Leaderboard, 10 models, re-estimated 2026-12-03 on the filled panel (python evaluate_models.py)
 panel: 20 countries, 12 variables, 1954-2025; 10 models x 36 origins
+  [ 1/10] Panel AR(2), 20y window             14528 forecasts, 0 failed origins,    16s
+  [ 2/10] Panel AR(3) + country FE            14426 forecasts, 0 failed origins,    16s
+  [ 3/10] Ridge L3, real block                12628 forecasts, 3 failed origins,     7s
+  [ 4/10] Ridge L1 a10, financial block       10378 forecasts, 6 failed origins,     7s
+  [ 5/10] LASSO L1 a0.1, all inputs            7382 forecasts, 0 failed origins,    12s
+  [ 6/10] Random forest L1, depth 5           12204 forecasts, 0 failed origins,   146s
+  [ 7/10] Panel PCA K=1, 20y window           10968 forecasts, 0 failed origins,     7s
+  [ 8/10] DFM K=1, core block                  6128 forecasts, 0 failed origins,     3s
+  [ 9/10] Random forest L3, depth 5           11828 forecasts, 0 failed origins,   145s
+  [10/10] Country PCA screened + region       14042 forecasts, 0 failed origins,    60s
                         model  RMSE   MAE  MAPE  TheilU    DA      n
-      Panel AR(2), 20y window 2.204 1.426 3.899   0.975 0.664 2069.0
-Ridge L1 a10, financial block 2.260 1.477 4.493   0.996 0.653 1887.0
-      No-change (random walk) 3.511 2.764 6.264   1.000   NaN 2070.0
-    Random forest L3, depth 5 2.680 1.622 4.252   1.001 0.662 1825.0
-     Panel AR(3) + country FE 3.424 2.135 3.730   1.007 0.667 2068.0
-    Random forest L1, depth 5 2.749 1.811 3.672   1.015 0.652 1827.0
-         Ridge L3, real block 2.608 1.713 4.510   1.020 0.646 2061.0
-    LASSO L1 a0.1, all inputs 2.531 1.522 4.354   1.028 0.648 1387.0
-          DFM K=1, core block 3.242 1.928 4.235   1.030 0.735  928.0
-    Panel PCA K=1, 20y window 1.989 1.317 3.759   1.031 0.665 1668.0
-Country PCA screened + region 3.842 2.302 4.118   1.094 0.651 2059.0
+      Panel AR(2), 20y window 2.204 1.426 3.899   0.975 0.662 2119.0
+    Random forest L3, depth 5 2.679 1.622 4.246   0.985 0.664 1993.0
+Ridge L1 a10, financial block 2.219 1.518 4.493   0.995 0.657 2007.0
+      No-change (random walk) 3.511 2.764 6.279   1.000   NaN 2121.0
+    LASSO L1 a0.1, all inputs 2.467 1.500 3.896   1.001 0.650 1507.0
+     Panel AR(3) + country FE 3.424 2.135 3.730   1.007 0.665 2117.0
+    Random forest L1, depth 5 2.751 1.811 3.754   1.007 0.651 1997.0
+         Ridge L3, real block 2.602 1.705 4.510   1.020 0.647 2103.0
+          DFM K=1, core block 3.222 1.912 4.200   1.031 0.734  939.0
+    Panel PCA K=1, 20y window 1.984 1.311 3.778   1.058 0.666 1708.0
+Country PCA screened + region 3.842 2.302 4.118   1.094 0.649 2105.0
