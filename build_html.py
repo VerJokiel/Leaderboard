@@ -22,6 +22,8 @@ import json
 import numpy as np
 import pandas as pd
 
+import model_docs
+
 ALL_C, ALL_V = "All countries", "All variables (median)"
 LEVELS = {"CPI", "rGDP", "M2", "USDfx", "REER"}
 FAN_FROM, FAN_MIN_N, FAN_P = 2005, 8, (0.3, 0.6, 0.9)
@@ -144,7 +146,10 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
                "fan": {"from": FAN_FROM, "minN": FAN_MIN_N, "p": list(FAN_P)},
                "ins": [int(min(ins)), int(max(ins))], "oos": [int(min(oos)), int(max(oos))],
                "cutoff": int(max(oos)) + 1}
-    html = TEMPLATE.replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":")))
+    ranks = {m: (k + 1, float(u)) for k, (m, u) in enumerate(o.sort_values("TheilU")[["model", "TheilU"]].values)}
+    docs = model_docs.render(meta.to_dict("records"), ranks, f"{REPO}/blob/{BRANCH}/")
+    html = (TEMPLATE.replace("<!--__MODELS__-->", docs)
+                    .replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))))
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
 
@@ -249,6 +254,25 @@ a{color:var(--accent)} a:focus-visible{outline:2px solid var(--accent);outline-o
 pre.code{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;overflow-x:auto;margin:8px 0 0;line-height:1.55}
 button.copy{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:6px;padding:6px 12px;cursor:pointer}
 .sub{font-family:var(--cond);font-size:15px;margin:18px 0 6px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:14px}
+.tabs button{font:inherit;font-family:var(--cond);font-size:15px;font-weight:600;border:0;background:none;color:var(--muted);padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[hidden]{display:none!important}
+.mdoc{display:grid;gap:18px}
+.mdoc>p,.mcard p{margin:0;color:var(--fg)}
+.mcard{padding:16px 18px;display:grid;gap:8px}
+.mcard h3{font-size:18px}
+.mcard h4{font-family:var(--cond);font-size:14px;margin:8px 0 0;color:var(--accent)}
+.mcard mjx-container[display="true"],.mdoc>mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.mgrid3{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.mgrid3 .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;overflow-x:auto}
+.mgrid3 .eq p{margin:0 0 6px;font-size:12px;color:var(--muted);text-align:center}
+.mtoc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.ptab td,.ptab th{white-space:normal;text-align:left;vertical-align:top}
+.ptab .rk{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted)}
+.refs{font-size:12px;color:var(--muted)!important}
+.mdoc code{font-family:var(--mono);font-size:12px}
 tr.kept td:first-child b{color:var(--accent)}
 tr.drop td{color:var(--muted)}
 </style>
@@ -258,7 +282,17 @@ tr.drop td{color:var(--muted)}
     <div class="eyebrow" id="eyebrow"></div>
     <h1>Forecast Factory Leaderboard</h1>
     <p class="lede" id="lede"></p>
+    <div class="tabs" role="tablist" aria-label="Page sections">
+      <button type="button" role="tab" id="tab-lb" aria-controls="view-lb" aria-selected="true">Leaderboard</button>
+      <button type="button" role="tab" id="tab-models" aria-controls="view-models" aria-selected="false">Model specifications</button>
+    </div>
   </header>
+
+  <div id="view-models" role="tabpanel" aria-labelledby="tab-models" hidden>
+<!--__MODELS__-->
+  </div>
+
+  <div id="view-lb" role="tabpanel" aria-labelledby="tab-lb" style="display:grid;gap:28px">
 
   <section class="controls" aria-label="Choose country, variable and models">
     <div class="row">
@@ -329,6 +363,7 @@ tr.drop td{color:var(--muted)}
     <div class="card" id="refreshbox" style="padding:12px 14px;margin-bottom:12px"></div>
     <div class="card scroll"><table id="data"></table></div>
   </section>
+  </div>
 </div>
 
 <script>
@@ -631,6 +666,38 @@ document.getElementById("data").innerHTML = `<thead><tr><th>Variable</th><th sty
   D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.source)}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td><td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
 refreshBox();
 render();
+
+// ---------- tabs: #models opens the model specifications ----------
+let mathLoaded = false;
+function typeset(){
+  const el = document.getElementById("view-models");
+  if(mathLoaded){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {}); return; }
+  mathLoaded = true;
+  window.MathJax = {tex:{inlineMath:[["\\(","\\)"]], displayMath:[["\\[","\\]"]]}, svg:{fontCache:"global"},
+                    startup:{typeset:false, ready(){ MathJax.startup.defaultReady(); MathJax.typesetPromise([el]).catch(() => {}); }}};
+  const sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"; sc.async = true;
+  document.head.append(sc);
+}
+function showTab(name, push){
+  const models = name === "models";
+  document.getElementById("view-models").hidden = !models;
+  document.getElementById("view-lb").hidden = models;
+  document.getElementById("tab-models").setAttribute("aria-selected", String(models));
+  document.getElementById("tab-lb").setAttribute("aria-selected", String(!models));
+  if(models) typeset();
+  if(push && location.hash !== (models ? "#models" : "")) history.replaceState(null, "", models ? "#models" : location.pathname + location.search);
+}
+document.getElementById("tab-lb").addEventListener("click", () => showTab("lb", true));
+document.getElementById("tab-models").addEventListener("click", () => showTab("models", true));
+document.querySelector(".tabs").addEventListener("keydown", e => {
+  if(e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const nxt = document.activeElement.id === "tab-lb" ? "tab-models" : "tab-lb";
+  document.getElementById(nxt).focus(); document.getElementById(nxt).click(); });
+const fromHash = () => showTab(location.hash === "#models" || location.hash.startsWith("#m-") ? "models" : "lb", false);
+window.addEventListener("hashchange", fromHash);
+fromHash();
+if(location.hash.startsWith("#m-")) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50);
 </script>
 </body></html>
 """

@@ -10,6 +10,7 @@ Key files
 - `evaluate_models.py`     estimates the 10 models (`SELECTED`) at every origin, scores, builds the page
 - `select_models.py`       picks the 10 from the 30 candidates (`--all` run needed first)
 - `build_html.py`          the page
+- `model_docs.py`          the "Model specifications" tab (equations, parameters); keep it in step with the model files
 - `data_cache/`            `panel_2026.csv`, `provenance.csv`, `refresh_log.json`, `refresh_history.csv`, `changes/`
 - `results/`               forecasts, errors, scores, `refresh_summary.md`
 
@@ -53,4 +54,5 @@ The ideas are in `AUTO_FORECAST_IDEAS.md`. Per week, at most one experiment:
    `fit(panel, cutoff_year)` / `predict(panel, cutoff_year, horizons)`), plus a test that it uses
    no data after `cutoff_year`.
 3. `python evaluate_models.py --all` then `python select_models.py`.
-4. Open a pull request with the score table before and after. A human decides whether it merges.
+4. If the candidate joins the leaderboard, describe it in `model_docs.py` (model, estimation, forecast, parameters).
+5. Open a pull request with the score table before and after. A human decides whether it merges.
