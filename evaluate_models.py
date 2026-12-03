@@ -55,6 +55,7 @@ from fetch_data import build_panel, refresh_info, REGIONS, SOURCE, CACHE   # noq
 from var_classification import LEVEL_VARS, transformation, TCODE      # noqa: E402
 
 CUTOFF = 2025
+START = None                           # first year the models may use (None = all history)
 IN_SAMPLE = range(1990, 2015)          # origins
 OUT_SAMPLE = range(2015, 2025)         # origins; targets up to the cut-off 2025
 HORIZONS = [1, 2]
@@ -137,6 +138,8 @@ def make_model(spec):
 def load_panel() -> pd.DataFrame:
     p = build_panel()
     p = p[(p.year <= CUTOFF) & p.value.notna()].copy()          # cut-off: nothing after 2025
+    if START is not None:
+        p = p[p.year >= START]
     p["year"] = p.year.astype(int)
     return p.reset_index(drop=True)
 
@@ -233,10 +236,14 @@ def main():
                     help="skip estimation: rescore results/forecasts.csv and rebuild the page")
     ap.add_argument("--all", action="store_true",
                     help="evaluate all 30 candidate specifications (input for select_models.py)")
+    ap.add_argument("--start", type=int, default=None,
+                    help="first year of data the models may use (default: START, None = all history)")
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    global SPECS
+    global SPECS, START
+    if args.start is not None:
+        START = args.start
     if args.all:
         SPECS = ALL_SPECS
 

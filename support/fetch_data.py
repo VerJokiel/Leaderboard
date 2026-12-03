@@ -10,10 +10,15 @@ Base sources
   IMF WEO DataMapper     : unemp (1980-, preferred), gen_govdebt_GDP
   FRED (OECD MEI, BIS)   : strate (3-month), ltrate (10-year), REER (BIS broad, annual mean)
 
-Gap fills (SUPPLEMENTS below) - official series for country/variable pairs the base sources miss:
-  fill    years the base series lacks take the supplement's annual value (same concept, other release)
-  splice  the base level is carried forward with the supplement's growth rate after its last year
-          (different definition, so only growth rates are borrowed, never levels)
+Gap fills and long history (SUPPLEMENTS below): official series from other releases that
+  fill    years the base series lacks (same concept, e.g. the monthly release of an OECD rate)
+  back    extend a series BACKWARD before its first year (e.g. OECD CPI from 1955, BLS CPI from
+          1913, BEA real GDP from 1929, Fed T-bill rate from 1934, BIS narrow REER from 1964,
+          IMF historical debt databases, OECD unemployment from 1955)
+  splice  extend a series FORWARD after its last year
+Extensions borrow only the supplement's change (growth ratio for levels and the debt ratio,
+difference for rates), so the series never jumps at the seam; an extension whose own change
+at the seam is a definitional break (> SEAM_BREAK x its median change) is not used.
 Monthly data become annual by the mean (rates, prices; at least 9 of 12 months, since some
 sources skip months, e.g. US CPI has no October 2025) or the December value (money stocks,
 like the end-of-year WDI stocks).
@@ -50,32 +55,99 @@ SOURCE = {**{v: "World Bank WDI" for v in WB}, "unemp": "IMF WEO (World Bank whe
           "gen_govdebt_GDP": "IMF WEO", "strate": "FRED / OECD MEI", "ltrate": "FRED / OECD MEI",
           "REER": "FRED / BIS"}
 
-# Gap fills. verified = series checked to exist and to return data (date of the check).
-SUPPLEMENTS = [
-    dict(iso="MEX", var="ltrate", how="fill", agg="mean", fred="IRLTLT01MXM156N", min_months=6,
-         label="OECD MEI 10-year yield, mean of the 6-11 months published a year (annual series stopped 2006)",
-         verified="2026-12-03"),
-    dict(iso="BRA", var="strate", how="fill", agg="mean", fred="IRSTCI01BRM156N",
-         label="OECD MEI call-money rate (no 3-month rate published)", verified="2026-12-03"),
-    dict(iso="IND", var="strate", how="fill", agg="mean", fred="IRSTCI01INM156N",
-         label="OECD MEI call-money rate (no 3-month rate published)", verified="2026-12-03"),
-    dict(iso="IND", var="ltrate", how="fill", agg="mean", fred="INDIRLTLT01STM",
-         label="OECD MEI 10-year yield", verified="2026-12-03"),
-    dict(iso="CAN", var="M2", how="splice", agg="dec", fred="MABMM301CAM189S",
-         label="OECD MEI broad money, growth spliced onto WDI after 2008", verified="2026-12-03"),
-    dict(iso="CHE", var="M2", how="splice", agg="dec", fred="MABMM301CHM189S",
-         label="OECD MEI broad money, growth spliced onto WDI after 2016", verified="2026-12-03"),
-    dict(iso="USA", var="CPI", how="splice", agg="mean", fred="CPIAUCNS",
-         label="BLS CPI-U (annual mean; Oct 2025 missing at source), growth spliced onto WDI", verified="2026-12-03"),
-    # Euro area: WDI has no national broad money after 1998. National contributions to euro-area
-    # M3 (ECB BSI, excl. currency in circulation, EUR m). Not reachable from the environment the
-    # page was built in, so these fill on the first run that can reach data-api.ecb.europa.eu.
-    *[dict(iso=i, var="M2", how="fill", agg="dec", ecb=f"BSI/M.{c}.Y.V.M30.X.1.U2.2300.Z01.E",
-           label="ECB national contribution to euro-area M3", verified=None)
-      for i, c in [("DEU", "DE"), ("FRA", "FR"), ("ITA", "IT"), ("ESP", "ES"), ("NLD", "NL")]],
-]
-DERIVED = [  # computed after the gap fills
-    dict(iso="USA", var="infl", from_var="CPI", label="% change of the (spliced) CPI, as WDI computes it"),
+# ---------------------------------------------------------------- gap fills and long history
+# Each entry fills or extends one country x variable from another official series.
+#   fill    years the series lacks take the supplement's value (same concept, other release)
+#   splice  carried FORWARD after the last year with the supplement's change
+#   back    carried BACKWARD before the first year with the supplement's change
+# "Change" = growth ratio for level variables (CPI, GDP, money, FX, REER) and the debt ratio,
+# and the difference in
+# points for rates, so a series and its extension never jump at the seam. Entries apply in
+# order, so a chain extends a series step by step (e.g. 3-month rate <- call-money rate <-
+# discount rate). Every series below was checked to exist on the date in VERIFIED.
+VERIFIED = "2026-12-03"
+SEAM_BREAK = 7       # a back extension is dropped if its change at the seam exceeds 7x its median change
+                     # (on 2026-12-03 this drops only India debt before 1991: IMF series break 50.8 -> 76.7)
+_C2 = {k: v[0] for k, v in COUNTRIES.items()}
+_HAS = {   # ISO2 codes with the series on FRED (probe of 2026-12-03)
+    "ib_m":  "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA",      # IR3TIB01..M156N
+    "call":  "US CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ IN ZA",  # IRSTCI01..M156N
+    "disc":  "US CA MX BR DE IT ES GB JP KR AU IN ZA",                      # INTDSR..M193N (IMF IFS)
+    "lt_m":  "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA",       # IRLTLT01..M156N
+    "lt_ifs": "US CA MX DE FR IT ES GB JP KR AU IN ZA",                     # INTGSB..M193N (IMF IFS)
+    "u_h":   "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ",          # LRHUTTTT..A156S
+    "u_reg": "US CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA",    # LRUNTTTT..A156S
+    "fx":    "CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ IN ZA",    # CCUSMA02..M618N
+    "reer_n": "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ",         # RN..BIS (narrow)
+}
+_has = lambda k, iso: _C2[iso] in _HAS[k].split()
+
+
+def _chain() -> list[dict]:
+    S = []
+    add = lambda iso, var, how, src, sid, agg="mean", label="", **kw: S.append(
+        dict(iso=iso, var=var, how=how, src=src, id=sid, agg=agg, label=label, verified=VERIFIED, **kw))
+    for iso, c in _C2.items():
+        # 3-month rate: monthly release of the same OECD series, then call-money and discount rates
+        if _has("ib_m", iso):
+            add(iso, "strate", "fill", "FRED", f"IR3TIB01{c}M156N", label="OECD MEI 3-month rate, monthly")
+        if _has("call", iso):
+            add(iso, "strate", "back" if _has("ib_m", iso) else "fill", "FRED", f"IRSTCI01{c}M156N",
+                label="OECD MEI call-money rate" + ("" if _has("ib_m", iso) else " (no 3-month rate published)"))
+        if iso == "USA":
+            add(iso, "strate", "back", "FRED", "TB3MS", label="Federal Reserve 3-month Treasury bill rate")
+        if _has("disc", iso):
+            add(iso, "strate", "back", "FRED", f"INTDSR{c}M193N", label="IMF IFS central bank discount rate")
+        # 10-year yield: monthly OECD release, then IMF IFS government bond yield
+        if _has("lt_m", iso):
+            add(iso, "ltrate", "fill", "FRED", f"IRLTLT01{c}M156N", label="OECD MEI 10-year yield, monthly",
+                **({"min_months": 6} if iso == "MEX" else {}))
+        if iso == "IND":
+            add(iso, "ltrate", "fill", "FRED", "INDIRLTLT01STM", label="OECD MEI 10-year yield")
+        if _has("lt_ifs", iso):
+            add(iso, "ltrate", "back", "FRED", f"INTGSB{c}M193N",
+                label="IMF IFS government bond yield")
+        # unemployment: IMF WEO from 1980; before that OECD harmonised, then registered unemployment
+        if iso == "USA":
+            add(iso, "unemp", "back", "FRED", "UNRATE", label="BLS unemployment rate")
+        if _has("u_h", iso):
+            add(iso, "unemp", "back", "FRED", f"LRHUTTTT{c}A156S", label="OECD harmonised unemployment rate")
+        if _has("u_reg", iso):
+            add(iso, "unemp", "back", "FRED", f"LRUNTTTT{c}A156S", label="OECD registered unemployment rate")
+        # prices before 1960
+        if iso == "USA":
+            add(iso, "CPI", "back", "FRED", "CPIAUCNS", label="BLS CPI-U")
+        if iso in ("AUS", "NZL", "CAN"):
+            add(iso, "CPI", "back", "FRED", f"{iso}CPIALLAINMEI", label="OECD MEI CPI, annual")
+        else:
+            add(iso, "CPI", "back", "FRED", f"{iso}CPIALLMINMEI", label="OECD MEI CPI, monthly")
+        # real GDP before 1960 (US only has an official long series)
+        if iso == "USA":
+            add(iso, "rGDP", "back", "FRED", "GDPCA", label="BEA real GDP (chained dollars)")
+        # exchange rate before 1960, REER before 1994 (BIS narrow index from 1964)
+        if _has("fx", iso):
+            add(iso, "USDfx", "back", "FRED", f"CCUSMA02{c}M618N", label="OECD MEI national currency per USD")
+        if _has("reer_n", iso):
+            add(iso, "REER", "back", "FRED", f"RN{c}BIS", label="BIS narrow real effective exchange rate",
+                min_months=12)
+        # government debt: IMF Global Debt Database, then Public Finances in Modern History
+        add(iso, "gen_govdebt_GDP", "back", "IMF", "GG_DEBT_GDP", label="IMF Global Debt Database, general government")
+        add(iso, "gen_govdebt_GDP", "back", "IMF", "d", label="IMF Public Finances in Modern History, gross public debt")
+        # current account: IMF WEO from 1980 where WDI starts later
+        add(iso, "CA_GDP", "fill", "IMF", "BCA_NGDPD", label="IMF WEO current account, % of GDP")
+    # gap fills found earlier (forward splices, ECB money)
+    add("CAN", "M2", "splice", "FRED", "MABMM301CAM189S", "dec", "OECD MEI broad money, growth spliced onto WDI after 2008")
+    add("CHE", "M2", "splice", "FRED", "MABMM301CHM189S", "dec", "OECD MEI broad money, growth spliced onto WDI after 2016")
+    add("USA", "CPI", "splice", "FRED", "CPIAUCNS", "mean", "BLS CPI-U (Oct 2025 missing at source), growth spliced onto WDI")
+    for i, c in [("DEU", "DE"), ("FRA", "FR"), ("ITA", "IT"), ("ESP", "ES"), ("NLD", "NL")]:
+        S.append(dict(iso=i, var="M2", how="fill", src="ECB", id=f"BSI/M.{c}.Y.V.M30.X.1.U2.2300.Z01.E", agg="dec",
+                      label="ECB national contribution to euro-area M3", verified=None))
+    return S
+
+
+SUPPLEMENTS = _chain()
+DERIVED = [  # computed after the gap fills, for every country, only where the variable is missing
+    dict(var="infl", from_var="CPI", label="% change of the CPI, as WDI computes inflation"),
 ]
 
 CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data_cache")
@@ -85,8 +157,8 @@ _now = lambda: dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat
 def _get(url: str, tries: int = 3, timeout: int = 90) -> bytes:
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "forecast-factory/1.0"})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            # default urllib User-Agent: the IMF API answers 403 to custom agent strings
+            with urllib.request.urlopen(url, timeout=timeout) as r:
                 return r.read()
         except Exception:
             if i == tries - 1:
@@ -137,15 +209,21 @@ def _fred_monthly(sid: str) -> pd.DataFrame:
     return df.dropna()
 
 
-def _annual(df: pd.DataFrame, agg: str, full_years: bool = True, min_months: int = 9) -> pd.Series:
-    """Annual value of a monthly series. A year counts when it has min_months observations
-    (full_years=True; 12 for the BIS REER) and, for agg='dec', a December value."""
-    d = df.assign(year=df.date.dt.year, month=df.date.dt.month)
+def _annual(df: pd.DataFrame, agg: str, full_years: bool = True, min_months: int | None = None) -> pd.Series:
+    """Annual value of a monthly, quarterly or annual series. A year counts when it has at least
+    75% of the series' periods (9 of 12 months, 3 of 4 quarters; min_months overrides for monthly
+    data) and, for agg='dec', a December value."""
+    if df is None or df.empty:
+        return pd.Series(dtype=float)
+    d = df.assign(year=pd.to_datetime(df.date).dt.year, month=pd.to_datetime(df.date).dt.month)
     if full_years:
         n = d.groupby("year").size()
-        d = d[d.year.isin(n[n >= min_months].index)]
+        freq = int(n.max())
+        need = int(np.ceil(0.75 * freq)) if not (min_months and freq == 12) else min_months
+        d = d[d.year.isin(n[n >= max(1, need)].index)]
     if agg == "dec":
-        return d[d.month == 12].set_index("year").value
+        return d[d.month == d.groupby("year").month.transform("max")].groupby("year").value.last() \
+            if d.groupby("year").size().max() == 1 else d[d.month == 12].set_index("year").value
     return d.groupby("year").value.mean()
 
 
@@ -163,6 +241,21 @@ def fred(last_year: int):
                    else _annual(df, "mean", full_years=False))
             rows += [(iso, var, int(y), float(v)) for y, v in ann.items() if y <= last_year]
     return pd.DataFrame(rows, columns=["ISO3", "variable", "year", "value"]), {"last_observation": last_obs}
+
+
+_IMF_CACHE: dict = {}
+
+
+def _imf_annual(code: str, iso: str) -> pd.DataFrame:
+    """One IMF DataMapper series as a dated frame (annual, 1 Jan)."""
+    if code not in _IMF_CACHE:
+        _IMF_CACHE[code] = json.loads(_get(f"https://www.imf.org/external/datamapper/api/v1/{code}/"
+                                           + "/".join(COUNTRIES), tries=3)).get("values", {}).get(code, {})
+    ser = _IMF_CACHE[code].get(iso) or {}
+    df = pd.DataFrame([(pd.Timestamp(int(y), 1, 1), float(v)) for y, v in ser.items() if v is not None],
+                      columns=["date", "value"])
+    df["date"] = pd.to_datetime(df["date"])
+    return df.sort_values("date")
 
 
 def _ecb_monthly(key: str) -> pd.DataFrame:
@@ -186,55 +279,106 @@ def assemble(wb: pd.DataFrame, imf: pd.DataFrame, fr: pd.DataFrame) -> pd.DataFr
                  .sort_values(["ISO3", "variable", "year"]).reset_index(drop=True))
 
 
+def _key(s: dict) -> tuple:
+    return (s["src"], s["id"], s["iso"] if s["src"] == "IMF" else "")
+
+
+def _prefetch(sups: list, workers: int = 8) -> dict:
+    """Download every supplement series once, in parallel. Value = frame or the exception."""
+    from concurrent.futures import ThreadPoolExecutor
+    for code in {s["id"] for s in sups if s["src"] == "IMF"}:      # one request per IMF indicator
+        try:
+            _imf_annual(code, "USA")
+        except Exception:                                           # noqa: BLE001
+            pass
+
+    def one(s):
+        try:
+            if s["src"] == "FRED":
+                return _key(s), _fred_monthly(s["id"])
+            if s["src"] == "IMF":
+                return _key(s), _imf_annual(s["id"], s["iso"])
+            return _key(s), _ecb_monthly(s["id"])
+        except Exception as e:                                      # noqa: BLE001
+            return _key(s), e
+
+    uniq = list({_key(s): s for s in sups}.values())
+    with ThreadPoolExecutor(workers) as ex:
+        return dict(ex.map(one, uniq))
+
+
 def add_supplements(panel: pd.DataFrame, last_year: int):
-    """Apply SUPPLEMENTS and DERIVED. Returns (panel, provenance rows, status per supplement)."""
+    """Apply SUPPLEMENTS and DERIVED in order. Returns (panel, provenance rows, status per supplement)."""
+    from var_classification import LEVEL_VARS
     p = panel.copy()
     prov, status = [], []
+    fetched = _prefetch(SUPPLEMENTS)
     for s in SUPPLEMENTS:
-        sid = s.get("fred") or s.get("ecb")
-        src = "FRED" if "fred" in s else "ECB"
-        try:
-            m = _fred_monthly(sid) if src == "FRED" else _ecb_monthly(sid)
-        except Exception as e:                                      # noqa: BLE001
-            status.append({**_slim(s), "status": f"failed: {type(e).__name__}"})
+        m = fetched.get(_key(s))
+        if isinstance(m, Exception) or m is None:
+            status.append({**_slim(s), "status": f"failed: {type(m).__name__}"})
             continue
-        sup = _annual(m, s["agg"], min_months=s.get("min_months", 9))
-        sup = sup[sup.index <= last_year]
-        cur = p[(p.ISO3 == s["iso"]) & (p.variable == s["var"])].set_index("year").value
+        sup = _annual(m, s["agg"], min_months=s.get("min_months"))
+        sup = sup[sup.index <= last_year].dropna()
+        cur = p[(p.ISO3 == s["iso"]) & (p.variable == s["var"])].set_index("year").value.sort_index()
+        ratio = s["var"] in LEVEL_VARS or s["var"] == "gen_govdebt_GDP"   # positive ratios scale, rates shift
+        if ratio:
+            sup = sup[sup > 0]
         if s["how"] == "fill":
             new = sup[~sup.index.isin(cur.index)]
-        else:                                                       # splice growth onto the base
-            if cur.empty or cur.index.max() not in sup.index:
-                status.append({**_slim(s), "status": "no overlap with base series"})
+        else:
+            if cur.empty:
+                status.append({**_slim(s), "status": "no base series to extend"})
                 continue
-            t0 = cur.index.max()
-            new = (cur[t0] * sup[sup.index > t0] / sup[t0])
-        new = new.dropna()
+            common = cur.index.intersection(sup.index)
+            if s["how"] == "back":
+                common = common[common <= cur.index.min() + 10]          # anchor near the seam
+                if common.empty:
+                    status.append({**_slim(s), "status": "no overlap with base series"})
+                    continue
+                t0 = int(common.min())
+                part = sup[sup.index < cur.index.min()]
+                # a definitional break in the supplement at the seam would enter as a fake change
+                chg = (np.log(sup) if ratio else sup).diff()
+                if t0 in chg.index and t0 - 1 in sup.index and chg.abs().median() > 0 \
+                        and abs(chg[t0]) > SEAM_BREAK * chg.abs().median():
+                    status.append({**_slim(s), "status": f"break at seam {t0 - 1}-{t0}: not used"})
+                    continue
+            else:                                                    # forward splice
+                if cur.index.max() not in sup.index:
+                    status.append({**_slim(s), "status": "no overlap with base series"})
+                    continue
+                t0 = int(cur.index.max())
+                part = sup[sup.index > t0]
+            new = cur[t0] * part / sup[t0] if ratio else cur[t0] + (part - sup[t0])
+        new = new.replace([np.inf, -np.inf], np.nan).dropna()
         if len(new):
             p = pd.concat([p, pd.DataFrame({"ISO3": s["iso"], "variable": s["var"],
                                             "year": new.index.astype(int), "value": new.values})])
-            prov.append({"ISO3": s["iso"], "variable": s["var"], "source": f"{src} {sid}",
+            prov.append({"ISO3": s["iso"], "variable": s["var"], "source": f"{s['src']} {s['id']}",
                          "method": s["how"], "first_year": int(new.index.min()),
                          "last_year": int(new.index.max()), "n": int(len(new)), "note": s["label"]})
         status.append({**_slim(s), "status": "ok", "years_added": int(len(new)),
-                       "last_observation": str(m.date.max().date())})
+                       "last_observation": str(pd.to_datetime(m.date).max().date()) if len(m) else ""})
     for d in DERIVED:
-        base = p[(p.ISO3 == d["iso"]) & (p.variable == d["from_var"])].set_index("year").value.sort_index()
-        cur = p[(p.ISO3 == d["iso"]) & (p.variable == d["var"])].set_index("year").value
-        g = (100 * (base / base.shift(1) - 1)).dropna()
-        new = g[~g.index.isin(cur.index)]
-        if len(new):
-            p = pd.concat([p, pd.DataFrame({"ISO3": d["iso"], "variable": d["var"],
-                                            "year": new.index.astype(int), "value": new.values})])
-            prov.append({"ISO3": d["iso"], "variable": d["var"], "source": f"derived from {d['from_var']}",
-                         "method": "derived", "first_year": int(new.index.min()),
-                         "last_year": int(new.index.max()), "n": int(len(new)), "note": d["label"]})
+        for iso in COUNTRIES:
+            base = p[(p.ISO3 == iso) & (p.variable == d["from_var"])].set_index("year").value.sort_index()
+            cur = p[(p.ISO3 == iso) & (p.variable == d["var"])].set_index("year").value
+            g = (100 * (base / base.shift(1) - 1))
+            g = g[base.index.to_series().diff() == 1].dropna()            # consecutive years only
+            new = g[~g.index.isin(cur.index)]
+            if len(new):
+                p = pd.concat([p, pd.DataFrame({"ISO3": iso, "variable": d["var"],
+                                                "year": new.index.astype(int), "value": new.values})])
+                prov.append({"ISO3": iso, "variable": d["var"], "source": f"derived from {d['from_var']}",
+                             "method": "derived", "first_year": int(new.index.min()),
+                             "last_year": int(new.index.max()), "n": int(len(new)), "note": d["label"]})
     p = p.sort_values(["ISO3", "variable", "year"]).reset_index(drop=True)
     return p, prov, status
 
 
 def _slim(s: dict) -> dict:
-    return {"ISO3": s["iso"], "variable": s["var"], "series": s.get("fred") or s.get("ecb"),
+    return {"ISO3": s["iso"], "variable": s["var"], "series": f"{s['src']} {s['id']}", "how": s["how"],
             "verified": s.get("verified")}
 
 

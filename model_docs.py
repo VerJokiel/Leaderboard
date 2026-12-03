@@ -32,6 +32,9 @@ stationary transform \(x_{i,v,t} = T_v(y_{i,v,t})\), with the FRED-MD transforma
  <div class="eq">\[ \text{tcode 2:}\quad x_t = y_t - y_{t-1} \]<p>3-month rate, 10-year yield, unemployment, debt (% GDP)</p></div>
  <div class="eq">\[ \text{tcode 5:}\quad x_t = \ln y_t - \ln y_{t-1} \]<p>CPI, real GDP, broad money, USD exchange rate, REER</p></div>
 </div>
+<p>The data start where the official records do: most series in the 1950s, US prices in 1913, US real GDP
+in 1929, government debt (IMF historical databases) in the 19th century. Older releases are linked to the
+current ones by their year-to-year changes, so a series never jumps where two sources meet.</p>
 <p>A model estimated at the forecast origin \(T\) uses only data with \(t \le T\) (and, with a training window of
 \(W\) years, only \(t > T-W\)). It forecasts \(\hat x_{i,v,T+h}\) for \(h = 1, 2\), which is mapped back to the
 original units:</p>

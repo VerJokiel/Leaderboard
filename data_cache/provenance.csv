@@ -1,5 +1,4 @@
 ISO3,variable,source,method,first_year,last_year,n,note
-AUS,CA_GDP,World Bank WDI,base,1989,2025,37,
 AUS,CPI,World Bank WDI,base,1960,2025,66,
 AUS,M2,World Bank WDI,base,1960,2025,66,
 AUS,REER,FRED / BIS,base,1994,2025,32,
@@ -26,9 +25,9 @@ CAN,CPI,World Bank WDI,base,1960,2025,66,
 CAN,M2,World Bank WDI,base,1960,2008,49,
 CAN,REER,FRED / BIS,base,1994,2025,32,
 CAN,USDfx,World Bank WDI,base,1960,2025,66,
-CAN,gen_govdebt_GDP,IMF WEO,base,1980,2026,47,
+CAN,gen_govdebt_GDP,IMF WEO,base,1950,2026,77,
 CAN,infl,World Bank WDI,base,1960,2025,66,
-CAN,ltrate,FRED / OECD MEI,base,1955,2025,71,
+CAN,ltrate,FRED / OECD MEI,base,1955,2026,72,
 CAN,nGDP_USD,World Bank WDI,base,1960,2025,66,
 CAN,rGDP,World Bank WDI,base,1960,2025,66,
 CAN,strate,FRED / OECD MEI,base,1956,2025,70,
@@ -38,30 +37,30 @@ CHE,CPI,World Bank WDI,base,1960,2025,66,
 CHE,M2,World Bank WDI,base,1960,2016,57,
 CHE,REER,FRED / BIS,base,1994,2025,32,
 CHE,USDfx,World Bank WDI,base,1960,2025,66,
-CHE,gen_govdebt_GDP,IMF WEO,base,1990,2026,37,
+CHE,gen_govdebt_GDP,IMF WEO,base,1983,2026,44,
 CHE,infl,World Bank WDI,base,1960,2025,66,
 CHE,ltrate,FRED / OECD MEI,base,1955,2025,71,
 CHE,nGDP_USD,World Bank WDI,base,1960,2025,66,
 CHE,rGDP,World Bank WDI,base,1960,2025,66,
-CHE,strate,FRED / OECD MEI,base,2000,2025,26,
+CHE,strate,FRED / OECD MEI,base,2000,2026,27,
 CHE,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 DEU,CA_GDP,World Bank WDI,base,1971,2025,55,
 DEU,CPI,World Bank WDI,base,1960,2025,66,
 DEU,REER,FRED / BIS,base,1994,2025,32,
 DEU,USDfx,World Bank WDI,base,1960,2025,66,
-DEU,gen_govdebt_GDP,IMF WEO,base,1991,2026,36,
+DEU,gen_govdebt_GDP,IMF WEO,base,1950,2026,77,
 DEU,infl,World Bank WDI,base,1960,2025,66,
 DEU,ltrate,FRED / OECD MEI,base,1957,2025,69,
 DEU,nGDP_USD,World Bank WDI,base,1960,2025,66,
 DEU,rGDP,World Bank WDI,base,1960,2025,66,
-DEU,strate,FRED / OECD MEI,base,1960,2025,66,
+DEU,strate,FRED / OECD MEI,base,1960,2026,67,
 DEU,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 DNK,CA_GDP,World Bank WDI,base,1975,2025,51,
 DNK,CPI,World Bank WDI,base,1960,2025,66,
 DNK,M2,World Bank WDI,base,1960,2024,65,
 DNK,REER,FRED / BIS,base,1994,2025,32,
 DNK,USDfx,World Bank WDI,base,1960,2025,66,
-DNK,gen_govdebt_GDP,IMF WEO,base,1992,2026,35,
+DNK,gen_govdebt_GDP,IMF WEO,base,1970,2026,57,
 DNK,infl,World Bank WDI,base,1960,2025,66,
 DNK,ltrate,FRED / OECD MEI,base,1987,2025,39,
 DNK,nGDP_USD,World Bank WDI,base,1960,2025,66,
@@ -74,10 +73,10 @@ ESP,REER,FRED / BIS,base,1994,2025,32,
 ESP,USDfx,World Bank WDI,base,1960,2025,66,
 ESP,gen_govdebt_GDP,IMF WEO,base,1980,2026,47,
 ESP,infl,World Bank WDI,base,1960,2025,66,
-ESP,ltrate,FRED / OECD MEI,base,1980,2025,46,
+ESP,ltrate,FRED / OECD MEI,base,1980,2026,47,
 ESP,nGDP_USD,World Bank WDI,base,1960,2025,66,
 ESP,rGDP,World Bank WDI,base,1960,2025,66,
-ESP,strate,FRED / OECD MEI,base,1977,2025,49,
+ESP,strate,FRED / OECD MEI,base,1974,2026,53,
 ESP,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 FRA,CA_GDP,World Bank WDI,base,1975,2025,51,
 FRA,CPI,World Bank WDI,base,1960,2025,66,
@@ -88,16 +87,16 @@ FRA,infl,World Bank WDI,base,1960,2025,66,
 FRA,ltrate,FRED / OECD MEI,base,1960,2025,66,
 FRA,nGDP_USD,World Bank WDI,base,1960,2025,66,
 FRA,rGDP,World Bank WDI,base,1960,2025,66,
-FRA,strate,FRED / OECD MEI,base,1970,2025,56,
+FRA,strate,FRED / OECD MEI,base,1970,2026,57,
 FRA,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 GBR,CA_GDP,World Bank WDI,base,1970,2025,56,
 GBR,CPI,World Bank WDI,base,1960,2025,66,
 GBR,M2,World Bank WDI,base,1960,2024,65,
 GBR,REER,FRED / BIS,base,1994,2025,32,
 GBR,USDfx,World Bank WDI,base,1960,2025,66,
-GBR,gen_govdebt_GDP,IMF WEO,base,1980,2026,47,
+GBR,gen_govdebt_GDP,IMF WEO,base,1950,2026,77,
 GBR,infl,World Bank WDI,base,1960,2025,66,
-GBR,ltrate,FRED / OECD MEI,base,1960,2025,66,
+GBR,ltrate,FRED / OECD MEI,base,1960,2026,67,
 GBR,nGDP_USD,World Bank WDI,base,1960,2025,66,
 GBR,rGDP,World Bank WDI,base,1960,2025,66,
 GBR,strate,FRED / OECD MEI,base,1986,2025,40,
@@ -109,6 +108,7 @@ IND,REER,FRED / BIS,base,1994,2025,32,
 IND,USDfx,World Bank WDI,base,1960,2025,66,
 IND,gen_govdebt_GDP,IMF WEO,base,1991,2026,36,
 IND,infl,World Bank WDI,base,1960,2025,66,
+IND,ltrate,FRED / OECD MEI,base,2012,2026,15,
 IND,nGDP_USD,World Bank WDI,base,1960,2025,66,
 IND,rGDP,World Bank WDI,base,1960,2025,66,
 IND,unemp,IMF WEO (World Bank where IMF has no data),base,1991,2026,36,
@@ -116,36 +116,35 @@ ITA,CA_GDP,World Bank WDI,base,1970,2025,56,
 ITA,CPI,World Bank WDI,base,1960,2025,66,
 ITA,REER,FRED / BIS,base,1994,2025,32,
 ITA,USDfx,World Bank WDI,base,1960,2025,66,
-ITA,gen_govdebt_GDP,IMF WEO,base,1988,2026,39,
+ITA,gen_govdebt_GDP,IMF WEO,base,1950,2026,77,
 ITA,infl,World Bank WDI,base,1960,2025,66,
-ITA,ltrate,FRED / OECD MEI,base,1992,2025,34,
+ITA,ltrate,FRED / OECD MEI,base,1991,2026,36,
 ITA,nGDP_USD,World Bank WDI,base,1960,2025,66,
 ITA,rGDP,World Bank WDI,base,1960,2025,66,
-ITA,strate,FRED / OECD MEI,base,1979,2025,47,
+ITA,strate,FRED / OECD MEI,base,1979,2026,48,
 ITA,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
-JPN,CA_GDP,World Bank WDI,base,1996,2025,30,
 JPN,CPI,World Bank WDI,base,1960,2025,66,
 JPN,M2,World Bank WDI,base,1960,2025,66,
 JPN,REER,FRED / BIS,base,1994,2025,32,
 JPN,USDfx,World Bank WDI,base,1960,2025,66,
-JPN,gen_govdebt_GDP,IMF WEO,base,1980,2026,47,
+JPN,gen_govdebt_GDP,IMF WEO,base,1955,2026,72,
 JPN,infl,World Bank WDI,base,1960,2025,66,
 JPN,ltrate,FRED / OECD MEI,base,1989,2025,37,
 JPN,nGDP_USD,World Bank WDI,base,1960,2025,66,
 JPN,rGDP,World Bank WDI,base,1960,2025,66,
-JPN,strate,FRED / OECD MEI,base,2003,2025,23,
+JPN,strate,FRED / OECD MEI,base,1986,2026,41,
 JPN,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 KOR,CA_GDP,World Bank WDI,base,1976,2025,50,
 KOR,CPI,World Bank WDI,base,1960,2025,66,
 KOR,M2,World Bank WDI,base,1960,2024,65,
 KOR,REER,FRED / BIS,base,1994,2025,32,
 KOR,USDfx,World Bank WDI,base,1960,2025,66,
-KOR,gen_govdebt_GDP,IMF WEO,base,2012,2026,15,
+KOR,gen_govdebt_GDP,IMF WEO,base,1990,2026,37,
 KOR,infl,World Bank WDI,base,1960,2025,66,
-KOR,ltrate,FRED / OECD MEI,base,2001,2025,25,
+KOR,ltrate,FRED / OECD MEI,base,2001,2026,26,
 KOR,nGDP_USD,World Bank WDI,base,1960,2025,66,
 KOR,rGDP,World Bank WDI,base,1960,2025,66,
-KOR,strate,FRED / OECD MEI,base,1991,2025,35,
+KOR,strate,FRED / OECD MEI,base,1991,2026,36,
 KOR,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 MEX,CA_GDP,World Bank WDI,base,1979,2025,47,
 MEX,CPI,World Bank WDI,base,1960,2025,66,
@@ -157,13 +156,13 @@ MEX,infl,World Bank WDI,base,1960,2025,66,
 MEX,ltrate,FRED / OECD MEI,base,2002,2006,5,
 MEX,nGDP_USD,World Bank WDI,base,1960,2025,66,
 MEX,rGDP,World Bank WDI,base,1960,2025,66,
-MEX,strate,FRED / OECD MEI,base,1997,2025,29,
+MEX,strate,FRED / OECD MEI,base,1997,2026,30,
 MEX,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 NLD,CA_GDP,World Bank WDI,base,1967,2025,59,
 NLD,CPI,World Bank WDI,base,1960,2025,66,
 NLD,REER,FRED / BIS,base,1994,2025,32,
 NLD,USDfx,World Bank WDI,base,1960,2025,66,
-NLD,gen_govdebt_GDP,IMF WEO,base,1980,2026,47,
+NLD,gen_govdebt_GDP,IMF WEO,base,1950,2026,77,
 NLD,infl,World Bank WDI,base,1960,2025,66,
 NLD,ltrate,FRED / OECD MEI,base,1959,2025,67,
 NLD,nGDP_USD,World Bank WDI,base,1960,2025,66,
@@ -182,7 +181,6 @@ NOR,nGDP_USD,World Bank WDI,base,1960,2025,66,
 NOR,rGDP,World Bank WDI,base,1960,2025,66,
 NOR,strate,FRED / OECD MEI,base,1979,2025,47,
 NOR,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
-NZL,CA_GDP,World Bank WDI,base,2000,2025,26,
 NZL,CPI,World Bank WDI,base,1960,2025,66,
 NZL,M2,World Bank WDI,base,1960,2025,64,
 NZL,REER,FRED / BIS,base,1994,2025,32,
@@ -199,24 +197,22 @@ SWE,CPI,World Bank WDI,base,1960,2025,66,
 SWE,M2,World Bank WDI,base,1960,2024,65,
 SWE,REER,FRED / BIS,base,1994,2025,32,
 SWE,USDfx,World Bank WDI,base,1960,2025,66,
-SWE,gen_govdebt_GDP,IMF WEO,base,1993,2026,34,
+SWE,gen_govdebt_GDP,IMF WEO,base,1970,2026,57,
 SWE,infl,World Bank WDI,base,1960,2025,66,
 SWE,ltrate,FRED / OECD MEI,base,1987,2025,39,
 SWE,nGDP_USD,World Bank WDI,base,1960,2025,66,
 SWE,rGDP,World Bank WDI,base,1960,2025,66,
-SWE,strate,FRED / OECD MEI,base,1982,2025,44,
+SWE,strate,FRED / OECD MEI,base,1982,2026,45,
 SWE,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 USA,CA_GDP,World Bank WDI,base,1970,2025,56,
-USA,CPI,World Bank WDI,base,1960,2024,65,
+USA,CPI,World Bank WDI,base,1913,2024,112,
 USA,M2,World Bank WDI,base,1960,2025,66,
 USA,REER,FRED / BIS,base,1994,2025,32,
 USA,USDfx,World Bank WDI,base,1960,2025,66,
-USA,gen_govdebt_GDP,IMF WEO,base,2001,2026,26,
-USA,infl,World Bank WDI,base,1960,2024,65,
-USA,ltrate,FRED / OECD MEI,base,1954,2025,72,
+USA,gen_govdebt_GDP,IMF WEO,base,1950,2026,77,
 USA,nGDP_USD,World Bank WDI,base,1960,2025,66,
 USA,rGDP,World Bank WDI,base,1960,2025,66,
-USA,strate,FRED / OECD MEI,base,1965,2025,61,
+USA,strate,FRED / OECD MEI,base,1955,2026,72,
 USA,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
 ZAF,CA_GDP,World Bank WDI,base,1960,2025,66,
 ZAF,CPI,World Bank WDI,base,1960,2025,66,
@@ -228,13 +224,191 @@ ZAF,infl,World Bank WDI,base,1960,2025,66,
 ZAF,ltrate,FRED / OECD MEI,base,1957,2025,69,
 ZAF,nGDP_USD,World Bank WDI,base,1960,2025,66,
 ZAF,rGDP,World Bank WDI,base,1960,2025,66,
-ZAF,strate,FRED / OECD MEI,base,1981,2025,45,
+ZAF,strate,FRED / OECD MEI,base,1981,2026,46,
 ZAF,unemp,IMF WEO (World Bank where IMF has no data),base,1980,2026,47,
-MEX,ltrate,FRED IRLTLT01MXM156N,fill,2007,2026,20,"OECD MEI 10-year yield, mean of the 6-11 months published a year (annual series stopped 2006)"
+USA,strate,FRED IR3TIB01USM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+USA,strate,FRED IRSTCI01USM156N,back,1955,1964,10,OECD MEI call-money rate
+USA,strate,FRED TB3MS,back,1934,1954,21,Federal Reserve 3-month Treasury bill rate
+USA,ltrate,FRED IRLTLT01USM156N,fill,1953,2026,2,"OECD MEI 10-year yield, monthly"
+USA,unemp,FRED UNRATE,back,1948,1979,32,BLS unemployment rate
+USA,CPI,FRED CPIAUCNS,back,1913,1959,47,BLS CPI-U
+USA,rGDP,FRED GDPCA,back,1929,1959,31,BEA real GDP (chained dollars)
+USA,REER,FRED RNUSBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+USA,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1950,2000,51,"IMF Global Debt Database, general government"
+USA,gen_govdebt_GDP,IMF d,back,1929,1949,21,"IMF Public Finances in Modern History, gross public debt"
+USA,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+CAN,strate,FRED IR3TIB01CAM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+CAN,ltrate,FRED IRLTLT01CAM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+CAN,ltrate,FRED INTGSBCAM193N,back,1950,1954,5,IMF IFS government bond yield
+CAN,unemp,FRED LRHUTTTTCAA156S,back,1955,1979,25,OECD harmonised unemployment rate
+CAN,CPI,FRED CANCPIALLAINMEI,back,1914,1959,46,"OECD MEI CPI, annual"
+CAN,USDfx,FRED CCUSMA02CAM618N,back,1957,1959,3,OECD MEI national currency per USD
+CAN,REER,FRED RNCABIS,back,1964,1993,30,BIS narrow real effective exchange rate
+CAN,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1950,1979,30,"IMF Global Debt Database, general government"
+CAN,gen_govdebt_GDP,IMF d,back,1870,1949,80,"IMF Public Finances in Modern History, gross public debt"
+CAN,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+MEX,strate,FRED IR3TIB01MXM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+MEX,strate,FRED IRSTCI01MXM156N,back,1976,1996,21,OECD MEI call-money rate
+MEX,ltrate,FRED IRLTLT01MXM156N,fill,2007,2026,20,"OECD MEI 10-year yield, monthly"
+MEX,USDfx,FRED CCUSMA02MXM618N,back,1957,1959,3,OECD MEI national currency per USD
+MEX,REER,FRED RNMXBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+MEX,gen_govdebt_GDP,IMF d,back,1913,1995,83,"IMF Public Finances in Modern History, gross public debt"
+MEX,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
 BRA,strate,FRED IRSTCI01BRM156N,fill,1997,2026,30,OECD MEI call-money rate (no 3-month rate published)
+BRA,unemp,FRED LRUNTTTTBRA156S,back,1981,1990,10,OECD registered unemployment rate
+BRA,USDfx,FRED CCUSMA02BRM618N,back,1957,1959,3,OECD MEI national currency per USD
+BRA,gen_govdebt_GDP,IMF d,back,1880,1999,111,"IMF Public Finances in Modern History, gross public debt"
+BRA,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+DEU,strate,FRED IR3TIB01DEM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+DEU,strate,FRED INTDSRDEM193N,back,1950,1959,10,IMF IFS central bank discount rate
+DEU,ltrate,FRED IRLTLT01DEM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+DEU,unemp,FRED LRUNTTTTDEA156S,back,1962,1979,18,OECD registered unemployment rate
+DEU,CPI,FRED DEUCPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+DEU,USDfx,FRED CCUSMA02DEM618N,back,1957,1959,3,OECD MEI national currency per USD
+DEU,REER,FRED RNDEBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+DEU,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1950,1990,41,"IMF Global Debt Database, general government"
+DEU,gen_govdebt_GDP,IMF d,back,1880,1938,48,"IMF Public Finances in Modern History, gross public debt"
+DEU,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+FRA,strate,FRED IR3TIB01FRM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+FRA,strate,FRED IRSTCI01FRM156N,back,1955,1969,15,OECD MEI call-money rate
+FRA,ltrate,FRED IRLTLT01FRM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+FRA,CPI,FRED FRACPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+FRA,USDfx,FRED CCUSMA02FRM618N,back,1957,1959,3,OECD MEI national currency per USD
+FRA,REER,FRED RNFRBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+FRA,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1978,1979,2,"IMF Global Debt Database, general government"
+FRA,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+ITA,strate,FRED IR3TIB01ITM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+ITA,strate,FRED INTDSRITM193N,back,1964,1978,15,IMF IFS central bank discount rate
+ITA,ltrate,FRED IRLTLT01ITM156N,fill,1991,2026,2,"OECD MEI 10-year yield, monthly"
+ITA,ltrate,FRED INTGSBITM193N,back,1980,1990,11,IMF IFS government bond yield
+ITA,CPI,FRED ITACPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+ITA,USDfx,FRED CCUSMA02ITM618N,back,1957,1959,3,OECD MEI national currency per USD
+ITA,REER,FRED RNITBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+ITA,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1950,1987,38,"IMF Global Debt Database, general government"
+ITA,gen_govdebt_GDP,IMF d,back,1861,1949,89,"IMF Public Finances in Modern History, gross public debt"
+ITA,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+ESP,strate,FRED IR3TIB01ESM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+ESP,strate,FRED IRSTCI01ESM156N,back,1974,1976,3,OECD MEI call-money rate
+ESP,strate,FRED INTDSRESM193N,back,1964,1973,10,IMF IFS central bank discount rate
+ESP,ltrate,FRED IRLTLT01ESM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+ESP,ltrate,FRED INTGSBESM193N,back,1978,1979,2,IMF IFS government bond yield
+ESP,CPI,FRED ESPCPIALLMINMEI,back,1954,1959,6,"OECD MEI CPI, monthly"
+ESP,USDfx,FRED CCUSMA02ESM618N,back,1957,1959,3,OECD MEI national currency per USD
+ESP,REER,FRED RNESBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+ESP,gen_govdebt_GDP,IMF d,back,1850,1979,126,"IMF Public Finances in Modern History, gross public debt"
+ESP,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+NLD,strate,FRED IR3TIB01NLM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+NLD,ltrate,FRED IRLTLT01NLM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+NLD,USDfx,FRED CCUSMA02NLM618N,back,1957,1959,3,OECD MEI national currency per USD
+NLD,REER,FRED RNNLBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+NLD,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1950,1979,30,"IMF Global Debt Database, general government"
+NLD,gen_govdebt_GDP,IMF d,back,1814,1949,130,"IMF Public Finances in Modern History, gross public debt"
+NLD,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+GBR,strate,FRED IR3TIB01GBM156N,fill,1957,1985,29,"OECD MEI 3-month rate, monthly"
+GBR,ltrate,FRED IRLTLT01GBM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+GBR,ltrate,FRED INTGSBGBM193N,back,1957,1959,3,IMF IFS government bond yield
+GBR,CPI,FRED GBRCPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+GBR,USDfx,FRED CCUSMA02GBM618N,back,1957,1959,3,OECD MEI national currency per USD
+GBR,REER,FRED RNGBBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+GBR,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1950,1979,30,"IMF Global Debt Database, general government"
+GBR,gen_govdebt_GDP,IMF d,back,1800,1949,150,"IMF Public Finances in Modern History, gross public debt"
+GBR,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+SWE,strate,FRED IR3TIB01SEM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+SWE,strate,FRED IRSTCI01SEM156N,back,1955,1981,27,OECD MEI call-money rate
+SWE,ltrate,FRED IRLTLT01SEM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+SWE,CPI,FRED SWECPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+SWE,USDfx,FRED CCUSMA02SEM618N,back,1957,1959,3,OECD MEI national currency per USD
+SWE,REER,FRED RNSEBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+SWE,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1970,1992,23,"IMF Global Debt Database, general government"
+SWE,gen_govdebt_GDP,IMF d,back,1800,1969,170,"IMF Public Finances in Modern History, gross public debt"
+SWE,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+NOR,strate,FRED IR3TIB01NOM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+NOR,ltrate,FRED IRLTLT01NOM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+NOR,CPI,FRED NORCPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+NOR,USDfx,FRED CCUSMA02NOM618N,back,1957,1959,3,OECD MEI national currency per USD
+NOR,REER,FRED RNNOBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+NOR,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1970,1979,10,"IMF Global Debt Database, general government"
+NOR,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+CHE,strate,FRED IR3TIB01CHM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+CHE,strate,FRED IRSTCI01CHM156N,back,1972,1999,28,OECD MEI call-money rate
+CHE,ltrate,FRED IRLTLT01CHM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+CHE,CPI,FRED CHECPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+CHE,USDfx,FRED CCUSMA02CHM618N,back,1957,1959,3,OECD MEI national currency per USD
+CHE,REER,FRED RNCHBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+CHE,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1983,1989,7,"IMF Global Debt Database, general government"
+CHE,gen_govdebt_GDP,IMF d,back,1899,1982,69,"IMF Public Finances in Modern History, gross public debt"
+CHE,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+DNK,strate,FRED IR3TIB01DKM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+DNK,ltrate,FRED IRLTLT01DKM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+DNK,USDfx,FRED CCUSMA02DKM618N,back,1957,1959,3,OECD MEI national currency per USD
+DNK,REER,FRED RNDKBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+DNK,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1970,1991,22,"IMF Global Debt Database, general government"
+DNK,gen_govdebt_GDP,IMF d,back,1880,1969,84,"IMF Public Finances in Modern History, gross public debt"
+DNK,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+JPN,strate,FRED IR3TIB01JPM156N,fill,2002,2026,2,"OECD MEI 3-month rate, monthly"
+JPN,strate,FRED IRSTCI01JPM156N,back,1986,2001,16,OECD MEI call-money rate
+JPN,strate,FRED INTDSRJPM193N,back,1953,1985,33,IMF IFS central bank discount rate
+JPN,ltrate,FRED IRLTLT01JPM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+JPN,unemp,FRED LRHUTTTTJPA156S,back,1955,1979,25,OECD harmonised unemployment rate
+JPN,CPI,FRED JPNCPIALLMINMEI,back,1955,1959,5,"OECD MEI CPI, monthly"
+JPN,USDfx,FRED CCUSMA02JPM618N,back,1957,1959,3,OECD MEI national currency per USD
+JPN,REER,FRED RNJPBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+JPN,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1955,1979,25,"IMF Global Debt Database, general government"
+JPN,gen_govdebt_GDP,IMF d,back,1875,1954,79,"IMF Public Finances in Modern History, gross public debt"
+JPN,CA_GDP,IMF BCA_NGDPD,fill,1980,2026,17,"IMF WEO current account, % of GDP"
+KOR,strate,FRED IR3TIB01KRM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+KOR,strate,FRED INTDSRKRM193N,back,1964,1990,27,IMF IFS central bank discount rate
+KOR,ltrate,FRED IRLTLT01KRM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+KOR,ltrate,FRED INTGSBKRM193N,back,1974,2000,27,IMF IFS government bond yield
+KOR,USDfx,FRED CCUSMA02KRM618N,back,1957,1959,3,OECD MEI national currency per USD
+KOR,REER,FRED RNKRBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+KOR,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1990,2011,22,"IMF Global Debt Database, general government"
+KOR,gen_govdebt_GDP,IMF d,back,1958,1989,32,"IMF Public Finances in Modern History, gross public debt"
+KOR,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+AUS,strate,FRED IR3TIB01AUM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+AUS,ltrate,FRED IRLTLT01AUM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+AUS,unemp,FRED LRHUTTTTAUA156S,back,1967,1979,13,OECD harmonised unemployment rate
+AUS,CPI,FRED AUSCPIALLAINMEI,back,1949,1959,11,"OECD MEI CPI, annual"
+AUS,USDfx,FRED CCUSMA02AUM618N,back,1957,1959,3,OECD MEI national currency per USD
+AUS,REER,FRED RNAUBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+AUS,gen_govdebt_GDP,IMF d,back,1861,1988,128,"IMF Public Finances in Modern History, gross public debt"
+AUS,CA_GDP,IMF BCA_NGDPD,fill,1980,2026,10,"IMF WEO current account, % of GDP"
+NZL,strate,FRED IR3TIB01NZM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+NZL,ltrate,FRED IRLTLT01NZM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+NZL,unemp,FRED LRHUTTTTNZA156S,back,1956,1979,24,OECD harmonised unemployment rate
+NZL,CPI,FRED NZLCPIALLAINMEI,back,1915,1959,45,"OECD MEI CPI, annual"
+NZL,USDfx,FRED CCUSMA02NZM618N,back,1957,1959,3,OECD MEI national currency per USD
+NZL,REER,FRED RNNZBIS,back,1964,1993,30,BIS narrow real effective exchange rate
+NZL,gen_govdebt_GDP,IMF d,back,1876,1984,109,"IMF Public Finances in Modern History, gross public debt"
+NZL,CA_GDP,IMF BCA_NGDPD,fill,1980,2026,21,"IMF WEO current account, % of GDP"
 IND,strate,FRED IRSTCI01INM156N,fill,1968,2026,59,OECD MEI call-money rate (no 3-month rate published)
 IND,ltrate,FRED INDIRLTLT01STM,fill,2012,2026,15,OECD MEI 10-year yield
+IND,ltrate,FRED INTGSBINM193N,back,1960,2011,33,IMF IFS government bond yield
+IND,CPI,FRED INDCPIALLMINMEI,back,1957,1959,3,"OECD MEI CPI, monthly"
+IND,USDfx,FRED CCUSMA02INM618N,back,1957,1959,3,OECD MEI national currency per USD
+IND,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
+ZAF,strate,FRED IR3TIB01ZAM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+ZAF,strate,FRED IRSTCI01ZAM156N,back,1957,1980,24,OECD MEI call-money rate
+ZAF,ltrate,FRED IRLTLT01ZAM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+ZAF,CPI,FRED ZAFCPIALLMINMEI,back,1957,1959,3,"OECD MEI CPI, monthly"
+ZAF,USDfx,FRED CCUSMA02ZAM618N,back,1957,1959,3,OECD MEI national currency per USD
+ZAF,gen_govdebt_GDP,IMF d,back,1913,1999,87,"IMF Public Finances in Modern History, gross public debt"
+ZAF,CA_GDP,IMF BCA_NGDPD,fill,2026,2026,1,"IMF WEO current account, % of GDP"
 CAN,M2,FRED MABMM301CAM189S,splice,2009,2022,14,"OECD MEI broad money, growth spliced onto WDI after 2008"
 CHE,M2,FRED MABMM301CHM189S,splice,2017,2018,2,"OECD MEI broad money, growth spliced onto WDI after 2016"
-USA,CPI,FRED CPIAUCNS,splice,2025,2026,2,"BLS CPI-U (annual mean; Oct 2025 missing at source), growth spliced onto WDI"
-USA,infl,derived from CPI,derived,2025,2026,2,"% change of the (spliced) CPI, as WDI computes it"
+USA,CPI,FRED CPIAUCNS,splice,2025,2026,2,"BLS CPI-U (Oct 2025 missing at source), growth spliced onto WDI"
+USA,infl,derived from CPI,derived,1914,2026,48,"% change of the CPI, as WDI computes inflation"
+CAN,infl,derived from CPI,derived,1915,1959,45,"% change of the CPI, as WDI computes inflation"
+DEU,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+FRA,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+ITA,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+ESP,infl,derived from CPI,derived,1955,1959,5,"% change of the CPI, as WDI computes inflation"
+GBR,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+SWE,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+NOR,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+CHE,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+JPN,infl,derived from CPI,derived,1956,1959,4,"% change of the CPI, as WDI computes inflation"
+AUS,infl,derived from CPI,derived,1950,1959,10,"% change of the CPI, as WDI computes inflation"
+NZL,infl,derived from CPI,derived,1916,1959,44,"% change of the CPI, as WDI computes inflation"
+IND,infl,derived from CPI,derived,1958,1959,2,"% change of the CPI, as WDI computes inflation"
+ZAF,infl,derived from CPI,derived,1958,1959,2,"% change of the CPI, as WDI computes inflation"

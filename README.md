@@ -41,19 +41,26 @@ from another official release: `fill` takes the same concept as is, `splice` bor
 growth rate of a series with a different definition. Every filled value is listed in
 `data_cache/provenance.csv` and on the page.
 
-| Gap filled (Dec 2026) | Series |
-|---|---|
-| Mexico 10-year yield 2007–2025 | OECD MEI monthly (FRED IRLTLT01MXM156N) |
-| Brazil short rate 1997–2025 | OECD call-money rate (FRED IRSTCI01BRM156N) |
-| India short rate 1968–2025 | OECD call-money rate (FRED IRSTCI01INM156N) |
-| India 10-year yield 2012–2025 | OECD MEI (FRED INDIRLTLT01STM) |
-| Canada broad money 2009–2022 | OECD MEI, spliced (FRED MABMM301CAM189S) |
-| Switzerland broad money 2017–2018 | OECD MEI, spliced (FRED MABMM301CHM189S) |
-| US CPI and inflation 2025 | BLS CPI-U, spliced (FRED CPIAUCNS) |
-| Euro-area broad money (DEU, FRA, ITA, ESP, NLD) | ECB national contributions to M3: set up, fills on the first run that reaches the ECB API |
+Long history (Dec 2026): every series is extended back as far as official records go, linking
+older releases by their year-to-year changes (growth for levels and the debt ratio, differences
+for rates). Observations up to 2025 rose from 11,368 to 15,117 (+33%).
 
-Still without an official source: Brazil 10-year yield, India broad money after 2021,
-Switzerland after 2018, Canada after 2022.
+| Variable | Extended back with | Earliest year now |
+|---|---|---|
+| CPI, inflation | OECD MEI CPI (from 1955), BLS CPI-U (US, 1913), OECD annual CPI (AUS 1949, CAN 1914, NZL 1915) | 1913 |
+| Real GDP | BEA real GDP (US, 1929) | 1929 (US), 1960 others |
+| 3-month rate | OECD monthly 3-month and call-money rates, Fed 3-month T-bill (US, 1934), IMF IFS discount rates | 1934 (US), 1950s for most |
+| 10-year yield | OECD monthly yields, IMF IFS government bond yields (India 1960, Korea 1974, Italy 1980) | 1950s for most |
+| Unemployment | BLS (US, 1948), OECD harmonised and registered unemployment (CAN, JPN 1955; AUS, NZL, DEU) | 1948 (US) |
+| USD exchange rate | OECD MEI national currency per USD | 1957 |
+| Real effective exchange rate | BIS narrow index | 1964 (was 1994) |
+| Government debt | IMF Global Debt Database, IMF Public Finances in Modern History | 1800s for most |
+| Current account | IMF WEO (AUS, JPN, NZL from 1980) | 1980 at the latest |
+
+Gaps filled: Mexico 10-year yield 2007–2025, Brazil and India short rates, India 10-year yield,
+Canada and Switzerland broad money, US CPI and inflation 2025. Breaks in a source at the seam
+(India debt 1991, France 1978, Norway 1970) are not used. Still missing: euro-area broad money (ECB
+fill set up, not reachable from the build environment), Brazil 10-year yield.
 
 Daily refresh: `python refresh.py` downloads everything, runs quality gates (rows per source,
 no vanished series, no duplicates, few large revisions), writes the changes to

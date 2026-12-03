@@ -131,7 +131,16 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
     countries = [ALL_C] + sorted({c for c in scores.ISO3 if c != ALL_C}, key=lambda c: COUNTRY.get(c, c))
     cover = (panel.groupby("variable").agg(first=("year", "min"), last=("year", "max"),
                                            countries=("ISO3", "nunique")).reset_index())
-    data_rows = [{"label": VAR_LABEL[v], "source": sources.get(v, ""), "tcode": tcodes.get(v),
+    # publishers used to fill gaps or extend a variable back in time (from data_cache/provenance.csv)
+    ext: dict = {}
+    if provenance is not None and not provenance.empty:
+        for r in provenance[provenance.method != "base"].itertuples():
+            pub = str(r.note).split(",")[0].split(" (")[0].strip()
+            pub = pub if r.method != "derived" else "CPI growth"
+            ext.setdefault(r.variable, [])
+            if pub not in ext[r.variable]:
+                ext[r.variable].append(pub)
+    data_rows = [{"label": VAR_LABEL[v], "source": sources.get(v, ""), "ext": ext.get(v, []), "tcode": tcodes.get(v),
                   "first": int(r["first"]), "last": int(r["last"]), "countries": int(r["countries"])}
                  for v in variables[1:] for r in cover[cover.variable == v].to_dict("records")]
     payload = {"S": S, "A": act, "F": F, "P": P, "Q": _fan_widths(errors, mi, rw),
@@ -359,7 +368,7 @@ tr.drop td{color:var(--muted)}
 
   <section>
     <h2>Data</h2>
-    <p class="note">Transformation codes follow FRED-MD (McCracken &amp; Ng 2016): 1 = level, 2 = first difference, 5 = log difference. Models forecast the transformed series and map forecasts back to original units before scoring.</p>
+    <p class="note">Transformation codes follow FRED-MD (McCracken &amp; Ng 2016): 1 = level, 2 = first difference, 5 = log difference. Models forecast the transformed series and map forecasts back to original units before scoring. Series are extended back in time with other official releases, linked by their year-to-year changes so the levels do not jump (every value's source: <code>data_cache/provenance.csv</code>).</p>
     <div class="card" id="refreshbox" style="padding:12px 14px;margin-bottom:12px"></div>
     <div class="card scroll"><table id="data"></table></div>
   </section>
@@ -663,7 +672,7 @@ function render(){
   matrix(); chart(); fanGrid(); rank(); useCode();
 }
 document.getElementById("data").innerHTML = `<thead><tr><th>Variable</th><th style="text-align:left">Source</th><th>FRED-MD tcode</th><th>From</th><th>To</th><th>Countries</th></tr></thead><tbody>` +
-  D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left">${esc(r.source)}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td><td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
+  D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left;white-space:normal">${esc(r.source)}${r.ext.length ? `<span class="meta" style="display:block">earlier years and gaps: ${esc(r.ext.join("; "))}</span>` : ""}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td><td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
 refreshBox();
 render();
 

@@ -1,6 +1,6 @@
 {
   "downloaded_at": "2026-12-03T08:15:00+00:00",
-  "note": "World Bank rows reused from the 2026-11-11 download: on 2026-12-03 WDI still reported lastupdated 2026-11-11, and the series re-checked that day matched exactly. IMF WEO and FRED re-downloaded 2026-12-03.",
+  "note": "World Bank rows reused from the 2026-11-11 download (WDI still reported lastupdated 2026-11-11 on 2026-12-03). IMF WEO and FRED re-downloaded 2026-12-03; series extended back with OECD, BIS, BLS, BEA, Fed and IMF historical releases.",
   "sources": {
     "World Bank WDI": {
       "downloaded_at": "2026-11-11T14:10:28+00:00",
@@ -28,27 +28,2150 @@
   },
   "supplements": [
     {
-      "ISO3": "MEX",
-      "variable": "ltrate",
-      "series": "IRLTLT01MXM156N",
+      "ISO3": "USA",
+      "variable": "strate",
+      "series": "FRED IR3TIB01USM156N",
+      "how": "fill",
       "verified": "2026-12-03",
       "status": "ok",
-      "years_added": 20,
+      "years_added": 1,
       "last_observation": "2026-10-01"
     },
     {
-      "ISO3": "BRA",
+      "ISO3": "USA",
       "variable": "strate",
-      "series": "IRSTCI01BRM156N",
+      "series": "FRED IRSTCI01USM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 10,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "strate",
+      "series": "FRED TB3MS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 21,
+      "last_observation": "2026-11-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "strate",
+      "series": "FRED INTDSRUSM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01USM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "ltrate",
+      "series": "FRED INTGSBUSM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2021-08-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "unemp",
+      "series": "FRED UNRATE",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 32,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTUSA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTUSA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "CPI",
+      "series": "FRED CPIAUCNS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 47,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "CPI",
+      "series": "FRED USACPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "rGDP",
+      "series": "FRED GDPCA",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 31,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "REER",
+      "series": "FRED RNUSBIS",
+      "how": "back",
       "verified": "2026-12-03",
       "status": "ok",
       "years_added": 30,
       "last_observation": "2026-10-01"
     },
     {
+      "ISO3": "USA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 51,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 21,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "USA",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "strate",
+      "series": "FRED IR3TIB01CAM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "strate",
+      "series": "FRED IRSTCI01CAM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "strate",
+      "series": "FRED INTDSRCAM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01CAM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "ltrate",
+      "series": "FRED INTGSBCAM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2017-04-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTCAA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 25,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTCAA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "CPI",
+      "series": "FRED CANCPIALLAINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 46,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02CAM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "REER",
+      "series": "FRED RNCABIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 80,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "CAN",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "strate",
+      "series": "FRED IR3TIB01MXM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "strate",
+      "series": "FRED IRSTCI01MXM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 21,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "strate",
+      "series": "FRED INTDSRMXM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01MXM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 20,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "ltrate",
+      "series": "FRED INTGSBMXM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-09-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTMXA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTMXA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "CPI",
+      "series": "FRED MEXCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2024-07-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02MXM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "REER",
+      "series": "FRED RNMXBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 83,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "MEX",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "strate",
+      "series": "FRED IRSTCI01BRM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "strate",
+      "series": "FRED INTDSRBRM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTBRA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 10,
+      "last_observation": "2014-01-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "CPI",
+      "series": "FRED BRACPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-04-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02BRM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 111,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "BRA",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "strate",
+      "series": "FRED IR3TIB01DEM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "strate",
+      "series": "FRED IRSTCI01DEM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "strate",
+      "series": "FRED INTDSRDEM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 10,
+      "last_observation": "1998-12-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01DEM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "ltrate",
+      "series": "FRED INTGSBDEM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2017-05-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTDEA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTDEA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 18,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "CPI",
+      "series": "FRED DEUCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02DEM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "REER",
+      "series": "FRED RNDEBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 41,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 48,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "DEU",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "strate",
+      "series": "FRED IR3TIB01FRM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "strate",
+      "series": "FRED IRSTCI01FRM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 15,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01FRM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "ltrate",
+      "series": "FRED INTGSBFRM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2017-05-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTFRA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTFRA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "CPI",
+      "series": "FRED FRACPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02FRM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "REER",
+      "series": "FRED RNFRBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "break at seam 1977-1978: not used"
+    },
+    {
+      "ISO3": "FRA",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "strate",
+      "series": "FRED IR3TIB01ITM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "strate",
+      "series": "FRED IRSTCI01ITM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "strate",
+      "series": "FRED INTDSRITM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 15,
+      "last_observation": "1998-12-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01ITM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "ltrate",
+      "series": "FRED INTGSBITM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 11,
+      "last_observation": "2026-04-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTITA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTITA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "CPI",
+      "series": "FRED ITACPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02ITM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "REER",
+      "series": "FRED RNITBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 38,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 89,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "ITA",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "strate",
+      "series": "FRED IR3TIB01ESM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "strate",
+      "series": "FRED IRSTCI01ESM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "strate",
+      "series": "FRED INTDSRESM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 10,
+      "last_observation": "1998-12-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01ESM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "ltrate",
+      "series": "FRED INTGSBESM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2026-02-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTESA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTESA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "CPI",
+      "series": "FRED ESPCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 6,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02ESM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "REER",
+      "series": "FRED RNESBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 126,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "ESP",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "strate",
+      "series": "FRED IR3TIB01NLM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "strate",
+      "series": "FRED IRSTCI01NLM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01NLM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTNLA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTNLA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "CPI",
+      "series": "FRED NLDCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-04-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02NLM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "REER",
+      "series": "FRED RNNLBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 130,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "NLD",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "strate",
+      "series": "FRED IR3TIB01GBM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 29,
+      "last_observation": "2026-01-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "strate",
+      "series": "FRED IRSTCI01GBM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "strate",
+      "series": "FRED INTDSRGBM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2013-03-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01GBM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "ltrate",
+      "series": "FRED INTGSBGBM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2025-06-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTGBA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTGBA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "CPI",
+      "series": "FRED GBRCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02GBM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "REER",
+      "series": "FRED RNGBBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 150,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "GBR",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "strate",
+      "series": "FRED IR3TIB01SEM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "strate",
+      "series": "FRED IRSTCI01SEM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 27,
+      "last_observation": "2020-10-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01SEM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTSEA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTSEA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "CPI",
+      "series": "FRED SWECPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02SEM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "REER",
+      "series": "FRED RNSEBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 23,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 170,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "SWE",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "strate",
+      "series": "FRED IR3TIB01NOM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "strate",
+      "series": "FRED IRSTCI01NOM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01NOM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTNOA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTNOA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "CPI",
+      "series": "FRED NORCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-04-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02NOM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "REER",
+      "series": "FRED RNNOBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 10,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "break at seam 1969-1970: not used"
+    },
+    {
+      "ISO3": "NOR",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "strate",
+      "series": "FRED IR3TIB01CHM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "strate",
+      "series": "FRED IRSTCI01CHM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 28,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01CHM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTCHA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTCHA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "CPI",
+      "series": "FRED CHECPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2025-04-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02CHM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "REER",
+      "series": "FRED RNCHBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 7,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 69,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "CHE",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "strate",
+      "series": "FRED IR3TIB01DKM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "strate",
+      "series": "FRED IRSTCI01DKM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-12-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01DKM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTDKA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTDKA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "CPI",
+      "series": "FRED DNKCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-04-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02DKM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "REER",
+      "series": "FRED RNDKBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 22,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 84,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "DNK",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "strate",
+      "series": "FRED IR3TIB01JPM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 2,
+      "last_observation": "2026-09-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "strate",
+      "series": "FRED IRSTCI01JPM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 16,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "strate",
+      "series": "FRED INTDSRJPM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 33,
+      "last_observation": "2017-04-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01JPM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "ltrate",
+      "series": "FRED INTGSBJPM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2017-05-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTJPA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 25,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTJPA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "CPI",
+      "series": "FRED JPNCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2021-06-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02JPM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "REER",
+      "series": "FRED RNJPBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 25,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 79,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "JPN",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 17,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "strate",
+      "series": "FRED IR3TIB01KRM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "strate",
+      "series": "FRED IRSTCI01KRM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "strate",
+      "series": "FRED INTDSRKRM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 27,
+      "last_observation": "2026-07-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01KRM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "ltrate",
+      "series": "FRED INTGSBKRM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 27,
+      "last_observation": "2026-07-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTKRA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTKRA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "CPI",
+      "series": "FRED KORCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2023-11-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02KRM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "REER",
+      "series": "FRED RNKRBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 22,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 32,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "KOR",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "strate",
+      "series": "FRED IR3TIB01AUM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "strate",
+      "series": "FRED IRSTCI01AUM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "strate",
+      "series": "FRED INTDSRAUM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2013-04-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01AUM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "ltrate",
+      "series": "FRED INTGSBAUM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2019-11-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTAUA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 13,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTAUA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "CPI",
+      "series": "FRED AUSCPIALLAINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 11,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02AUM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "REER",
+      "series": "FRED RNAUBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 128,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "AUS",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 10,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "strate",
+      "series": "FRED IR3TIB01NZM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "strate",
+      "series": "FRED IRSTCI01NZM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01NZM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTNZA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 24,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTNZA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "CPI",
+      "series": "FRED NZLCPIALLAINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 45,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02NZM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "REER",
+      "series": "FRED RNNZBIS",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 30,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 109,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "NZL",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 21,
+      "last_observation": "2031-01-01"
+    },
+    {
       "ISO3": "IND",
       "variable": "strate",
-      "series": "IRSTCI01INM156N",
+      "series": "FRED IRSTCI01INM156N",
+      "how": "fill",
       "verified": "2026-12-03",
       "status": "ok",
       "years_added": 59,
@@ -56,17 +2179,193 @@
     },
     {
       "ISO3": "IND",
+      "variable": "strate",
+      "series": "FRED INTDSRINM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2022-07-01"
+    },
+    {
+      "ISO3": "IND",
       "variable": "ltrate",
-      "series": "INDIRLTLT01STM",
+      "series": "FRED INDIRLTLT01STM",
+      "how": "fill",
       "verified": "2026-12-03",
       "status": "ok",
       "years_added": 15,
       "last_observation": "2026-10-01"
     },
     {
+      "ISO3": "IND",
+      "variable": "ltrate",
+      "series": "FRED INTGSBINM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 33,
+      "last_observation": "2017-05-01"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "CPI",
+      "series": "FRED INDCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2025-03-01"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02INM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "break at seam 1990-1991: not used"
+    },
+    {
+      "ISO3": "IND",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "strate",
+      "series": "FRED IR3TIB01ZAM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "strate",
+      "series": "FRED IRSTCI01ZAM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 24,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "strate",
+      "series": "FRED INTDSRZAM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2013-04-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01ZAM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "ltrate",
+      "series": "FRED INTGSBZAM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTZAA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "CPI",
+      "series": "FRED ZAFCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02ZAM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 87,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "ZAF",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2031-01-01"
+    },
+    {
       "ISO3": "CAN",
       "variable": "M2",
-      "series": "MABMM301CAM189S",
+      "series": "FRED MABMM301CAM189S",
+      "how": "splice",
       "verified": "2026-12-03",
       "status": "ok",
       "years_added": 14,
@@ -75,7 +2374,8 @@
     {
       "ISO3": "CHE",
       "variable": "M2",
-      "series": "MABMM301CHM189S",
+      "series": "FRED MABMM301CHM189S",
+      "how": "splice",
       "verified": "2026-12-03",
       "status": "ok",
       "years_added": 2,
@@ -84,7 +2384,8 @@
     {
       "ISO3": "USA",
       "variable": "CPI",
-      "series": "CPIAUCNS",
+      "series": "FRED CPIAUCNS",
+      "how": "splice",
       "verified": "2026-12-03",
       "status": "ok",
       "years_added": 2,
@@ -93,38 +2394,43 @@
     {
       "ISO3": "DEU",
       "variable": "M2",
-      "series": "BSI/M.DE.Y.V.M30.X.1.U2.2300.Z01.E",
+      "series": "ECB BSI/M.DE.Y.V.M30.X.1.U2.2300.Z01.E",
+      "how": "fill",
       "verified": null,
       "status": "failed: URLError"
     },
     {
       "ISO3": "FRA",
       "variable": "M2",
-      "series": "BSI/M.FR.Y.V.M30.X.1.U2.2300.Z01.E",
+      "series": "ECB BSI/M.FR.Y.V.M30.X.1.U2.2300.Z01.E",
+      "how": "fill",
       "verified": null,
       "status": "failed: URLError"
     },
     {
       "ISO3": "ITA",
       "variable": "M2",
-      "series": "BSI/M.IT.Y.V.M30.X.1.U2.2300.Z01.E",
+      "series": "ECB BSI/M.IT.Y.V.M30.X.1.U2.2300.Z01.E",
+      "how": "fill",
       "verified": null,
       "status": "failed: URLError"
     },
     {
       "ISO3": "ESP",
       "variable": "M2",
-      "series": "BSI/M.ES.Y.V.M30.X.1.U2.2300.Z01.E",
+      "series": "ECB BSI/M.ES.Y.V.M30.X.1.U2.2300.Z01.E",
+      "how": "fill",
       "verified": null,
       "status": "failed: URLError"
     },
     {
       "ISO3": "NLD",
       "variable": "M2",
-      "series": "BSI/M.NL.Y.V.M30.X.1.U2.2300.Z01.E",
+      "series": "ECB BSI/M.NL.Y.V.M30.X.1.U2.2300.Z01.E",
+      "how": "fill",
       "verified": null,
       "status": "failed: URLError"
     }
   ],
-  "rows": 12734
+  "rows": 16265
 }
