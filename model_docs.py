@@ -212,10 +212,16 @@ def _val(v) -> str:
     return html.escape(str(v))
 
 
-def render(meta, ranks: dict, repo_blob: str) -> str:
+def render(meta, ranks: dict, repo_blob: str, est_start: int | None = None) -> str:
     """meta: model_run_log records; ranks: model -> (rank, U2 h=1 out-of-sample)."""
     params = {r["model"]: json.loads(r["params"]) for r in meta}
-    out = ['<div class="mdoc">', INTRO]
+    intro = INTRO
+    if est_start:
+        intro = intro.replace("so a series never jumps where two sources meet.</p>",
+                              "so a series never jumps where two sources meet. <b>Estimation sample:</b> the models use "
+                              f"only data from {est_start} onwards; at an origin \\(T\\) that is \\({est_start} \\le t \\le T\\) "
+                              f"(or \\(\\max({est_start}, T-W+1) \\le t \\le T\\) with a training window of \\(W\\) years).</p>")
+    out = ['<div class="mdoc">', intro]
     out.append('<h2>The 10 models</h2><nav class="mtoc">' + "".join(
         f'<a href="#m-{k}">{html.escape(f["title"])}</a>' for k, f in enumerate(FAMILIES)) + "</nav>")
     for k, f in enumerate(FAMILIES):

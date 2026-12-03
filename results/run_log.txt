@@ -87,3 +87,30 @@ Ridge L1 a10, financial block 2.219 1.518 4.493   0.995 0.657 2007.0
           DFM K=1, core block 3.222 1.912 4.200   1.031 0.734  939.0
     Panel PCA K=1, 20y window 1.984 1.311 3.778   1.058 0.666 1708.0
 Country PCA screened + region 3.842 2.302 4.118   1.094 0.649 2105.0
+
+
+Leaderboard, 10 models, estimated from 1975 (START = 1975) on the long-history panel, 2026-12-03
+panel: 20 countries, 12 variables, 1975-2025; 10 models x 36 origins
+  [ 1/10] Panel AR(2), 20y window             15226 forecasts, 0 failed origins,    17s
+  [ 2/10] Panel AR(3) + country FE            15212 forecasts, 0 failed origins,    19s
+  [ 3/10] Ridge L3, real block                12930 forecasts, 5 failed origins,     9s
+  [ 4/10] Ridge L1 a10, financial block       13370 forecasts, 2 failed origins,     9s
+  [ 5/10] LASSO L1 a0.1, all inputs           10378 forecasts, 0 failed origins,    16s
+  [ 6/10] Random forest L1, depth 5           14156 forecasts, 0 failed origins,   184s
+  [ 7/10] Panel PCA K=1, 20y window           11964 forecasts, 0 failed origins,     9s
+  [ 8/10] DFM K=1, core block                  7088 forecasts, 0 failed origins,     4s
+  [ 9/10] Random forest L3, depth 5           14034 forecasts, 0 failed origins,   186s
+  [10/10] Country PCA screened + region       15093 forecasts, 0 failed origins,    71s
+                        model  RMSE   MAE  MAPE  TheilU    DA      n
+      Panel AR(2), 20y window 2.204 1.426 3.899   0.975 0.663 2121.0
+Ridge L1 a10, financial block 2.207 1.542 4.096   0.980 0.678 2021.0
+         Ridge L3, real block 3.151 1.982 4.586   0.992 0.648 2121.0
+     Panel AR(3) + country FE 3.336 2.041 4.051   0.997 0.673 2121.0
+      No-change (random walk) 3.511 2.764 6.279   1.000   NaN 2121.0
+    Random forest L1, depth 5 2.899 1.880 3.662   1.001 0.660 2011.0
+    LASSO L1 a0.1, all inputs 2.540 1.779 3.923   1.005 0.653 1521.0
+    Random forest L3, depth 5 2.715 1.638 3.558   1.011 0.669 2011.0
+          DFM K=1, core block 3.600 1.957 4.454   1.039 0.732  996.0
+    Panel PCA K=1, 20y window 1.984 1.311 3.758   1.058 0.665 1716.0
+Country PCA screened + region 3.735 2.187 4.542   1.114 0.647 2115.0
+EXIT 0

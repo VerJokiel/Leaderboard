@@ -55,7 +55,7 @@ from fetch_data import build_panel, refresh_info, REGIONS, SOURCE, CACHE   # noq
 from var_classification import LEVEL_VARS, transformation, TCODE      # noqa: E402
 
 CUTOFF = 2025
-START = None                           # first year the models may use (None = all history)
+START = 1975                           # first year the models may use (None = all history); data start earlier
 IN_SAMPLE = range(1990, 2015)          # origins
 OUT_SAMPLE = range(2015, 2025)         # origins; targets up to the cut-off 2025
 HORIZONS = [1, 2]
@@ -310,7 +310,8 @@ def finish(fc, panel, ins, oos, log_rows):
     prov = pd.read_csv(prov_path) if os.path.exists(prov_path) else pd.DataFrame()
     build_html(sc, meta, panel, final, ev, page,
                ins=ins, oos=oos, sources=SOURCE, tcodes={v: TCODE[transformation(v)] for v in TARGETS},
-               refresh=refresh_info(), provenance=prov)
+               refresh=refresh_info(), provenance=prov, est_start=START,
+               full_panel=build_panel().query("year <= @CUTOFF"))
     # GitHub Pages copy (https://verjokiel.github.io/Leaderboard/ serves docs/)
     docs = os.path.join(HERE, "docs")
     os.makedirs(os.path.join(docs, "results"), exist_ok=True)

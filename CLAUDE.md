@@ -40,7 +40,7 @@ daily job is steps 4-7 on the latest run: review, investigate failures, report.
   central banks and statistics offices. No scraped, estimated or hand-typed values.
 - A new source goes into `SUPPLEMENTS` in `support/fetch_data.py` with a label, the method
   (`fill` for the same concept, `splice` for growth rates only) and the date it was verified.
-- Never change in a daily run: `CUTOFF`, `IN_SAMPLE` / `OUT_SAMPLE`, the gate thresholds in
+- Never change in a daily run: `CUTOFF`, `START` (estimation from 1975), `IN_SAMPLE` / `OUT_SAMPLE`, the gate thresholds in
   `refresh.py`, model files, `SELECTED`.
 - Never force-push or rewrite history. One commit per refresh.
 - `LAST_YEAR` (refresh.py) and `CUTOFF` (evaluate_models.py) move on once a year, when most

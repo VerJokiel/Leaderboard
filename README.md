@@ -41,6 +41,9 @@ from another official release: `fill` takes the same concept as is, `splice` bor
 growth rate of a series with a different definition. Every filled value is listed in
 `data_cache/provenance.csv` and on the page.
 
+Estimation sample: the models use data from **1975** onwards (`START` in `evaluate_models.py`;
+`--start` on the command line); the stored panel keeps the full history below.
+
 Long history (Dec 2026): every series is extended back as far as official records go, linking
 older releases by their year-to-year changes (growth for levels and the debt ratio, differences
 for rates). Observations up to 2025 rose from 11,368 to 15,117 (+33%).

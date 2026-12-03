@@ -74,7 +74,8 @@ def _fan_widths(errors: pd.DataFrame, mi: dict, rw: str) -> dict:
 
 def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, final: pd.DataFrame,
                errors: pd.DataFrame, path: str, ins, oos, sources: dict, tcodes: dict,
-               refresh: dict | None = None, provenance: pd.DataFrame | None = None) -> None:
+               refresh: dict | None = None, provenance: pd.DataFrame | None = None,
+               est_start: int | None = None, full_panel: pd.DataFrame | None = None) -> None:
     rw = "No-change (random walk)"
     o = scores[(scores["sample"] == "Out-of-sample") & (scores.variable == ALL_V)
                & (scores.ISO3 == ALL_C) & (scores.horizon == 1) & (scores.model != rw)]
@@ -129,7 +130,8 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
     pend = {(x[0], x[1]): x[2] for x in pending}
     variables = [ALL_V] + [v for v in VAR_LABEL if v in tcodes]
     countries = [ALL_C] + sorted({c for c in scores.ISO3 if c != ALL_C}, key=lambda c: COUNTRY.get(c, c))
-    cover = (panel.groupby("variable").agg(first=("year", "min"), last=("year", "max"),
+    stored = full_panel if full_panel is not None else panel          # what is saved, not what is used
+    cover = (stored.groupby("variable").agg(first=("year", "min"), last=("year", "max"),
                                            countries=("ISO3", "nunique")).reset_index())
     # publishers used to fill gaps or extend a variable back in time (from data_cache/provenance.csv)
     ext: dict = {}
@@ -141,7 +143,8 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
             if pub not in ext[r.variable]:
                 ext[r.variable].append(pub)
     data_rows = [{"label": VAR_LABEL[v], "source": sources.get(v, ""), "ext": ext.get(v, []), "tcode": tcodes.get(v),
-                  "first": int(r["first"]), "last": int(r["last"]), "countries": int(r["countries"])}
+                  "first": int(r["first"]), "est": int(max(r["first"], est_start or r["first"])),
+                  "last": int(r["last"]), "countries": int(r["countries"])}
                  for v in variables[1:] for r in cover[cover.variable == v].to_dict("records")]
     payload = {"S": S, "A": act, "F": F, "P": P, "Q": _fan_widths(errors, mi, rw),
                "models": models + [rw], "nModels": len(models), "default": default, "info": info,
@@ -151,12 +154,12 @@ def build_html(scores: pd.DataFrame, meta: pd.DataFrame, panel: pd.DataFrame, fi
                         "zip": f"{REPO}/archive/refs/heads/{BRANCH}.zip", "tree": f"{REPO}/tree/{BRANCH}"},
                "refresh": {"checked": str(refresh.get("checked_at") or refresh.get("downloaded_at") or "")[:10],
                            "note": refresh.get("note", ""), "sources": src},
-               "fills": fills, "pending": pending, "gaps": [g + [pend.get((g[0], g[1]), "")] for g in gaps], "estimated": est[-1] if est else "",
+               "est_start": est_start, "fills": fills, "pending": pending, "gaps": [g + [pend.get((g[0], g[1]), "")] for g in gaps], "estimated": est[-1] if est else "",
                "fan": {"from": FAN_FROM, "minN": FAN_MIN_N, "p": list(FAN_P)},
                "ins": [int(min(ins)), int(max(ins))], "oos": [int(min(oos)), int(max(oos))],
                "cutoff": int(max(oos)) + 1}
     ranks = {m: (k + 1, float(u)) for k, (m, u) in enumerate(o.sort_values("TheilU")[["model", "TheilU"]].values)}
-    docs = model_docs.render(meta.to_dict("records"), ranks, f"{REPO}/blob/{BRANCH}/")
+    docs = model_docs.render(meta.to_dict("records"), ranks, f"{REPO}/blob/{BRANCH}/", est_start)
     html = (TEMPLATE.replace("<!--__MODELS__-->", docs)
                     .replace("/*__DATA__*/null", json.dumps(payload, separators=(",", ":"))))
     with open(path, "w", encoding="utf-8") as f:
@@ -368,7 +371,7 @@ tr.drop td{color:var(--muted)}
 
   <section>
     <h2>Data</h2>
-    <p class="note">Transformation codes follow FRED-MD (McCracken &amp; Ng 2016): 1 = level, 2 = first difference, 5 = log difference. Models forecast the transformed series and map forecasts back to original units before scoring. Series are extended back in time with other official releases, linked by their year-to-year changes so the levels do not jump (every value's source: <code>data_cache/provenance.csv</code>).</p>
+    <p class="note">Transformation codes follow FRED-MD (McCracken &amp; Ng 2016): 1 = level, 2 = first difference, 5 = log difference. Models forecast the transformed series and map forecasts back to original units before scoring. Series are extended back in time with other official releases, linked by their year-to-year changes so the levels do not jump (every value's source: <code>data_cache/provenance.csv</code>).<span id="estnote"></span></p>
     <div class="card" id="refreshbox" style="padding:12px 14px;margin-bottom:12px"></div>
     <div class="card scroll"><table id="data"></table></div>
   </section>
@@ -399,7 +402,7 @@ if(st.gm==null || st.gm<0 || st.gm>=D.nModels) st.gm = st.picks[0];
 document.getElementById("eyebrow").textContent = `Forecast Factory · model evaluation · cut-off ${D.cutoff}` + (D.refresh.checked ? ` · data checked ${fdate(D.refresh.checked)}` : "");
 const nCat = new Set(Object.values(D.info).map(x => x.cat)).size;
 document.getElementById("lede").textContent =
- `${D.nModels} models: the best specification of each of ${nCat} model families plus the next-best ones. All are estimated on the same panel of ${D.countries.length-1} countries (World Bank, IMF, FRED; from 1960 where available) and re-estimated at every forecast origin with data up to that year only. In-sample: origins ${D.ins[0]}–${D.ins[1]}. Out-of-sample: origins ${D.oos[0]}–${D.oos[1]}, scored against outturns up to ${D.cutoff}. Fan charts show the ${D.cutoff+1}–${D.cutoff+2} forecasts with ranges sized by each model's past errors.`;
+ `${D.nModels} models: the best specification of each of ${nCat} model families plus the next-best ones. All are estimated on the same panel of ${D.countries.length-1} countries (World Bank, IMF, FRED, OECD, BIS)${D.est_start ? ` using data from ${D.est_start} onwards (the stored data reach further back, see Data)` : ""}, and re-estimated at every forecast origin with data up to that year only. In-sample: origins ${D.ins[0]}–${D.ins[1]}. Out-of-sample: origins ${D.oos[0]}–${D.oos[1]}, scored against outturns up to ${D.cutoff}. Fan charts show the ${D.cutoff+1}–${D.cutoff+2} forecasts with ranges sized by each model's past errors.`;
 
 const fill = (id, opts, val) => { const s=document.getElementById(id);
   s.innerHTML = opts.map(([v,l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(""); s.value = val; return s; };
@@ -671,9 +674,10 @@ function render(){
   document.getElementById("mnote").textContent = `${st.h}-year-ahead forecasts. Columns A, B and C are your three models; the no-change forecast is the benchmark that Theil U2 divides by. Each cell gives the number and, below it, what that number means; hover a cell for a full sentence.${st.c==="All countries" ? " All countries pools every country's forecast errors." : ""}`;
   matrix(); chart(); fanGrid(); rank(); useCode();
 }
-document.getElementById("data").innerHTML = `<thead><tr><th>Variable</th><th style="text-align:left">Source</th><th>FRED-MD tcode</th><th>From</th><th>To</th><th>Countries</th></tr></thead><tbody>` +
-  D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left;white-space:normal">${esc(r.source)}${r.ext.length ? `<span class="meta" style="display:block">earlier years and gaps: ${esc(r.ext.join("; "))}</span>` : ""}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td><td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
+document.getElementById("data").innerHTML = `<thead><tr><th>Variable</th><th style="text-align:left">Source</th><th>FRED-MD tcode</th><th>Data from</th>${D.est_start ? "<th>Estimated from</th>" : ""}<th>To</th><th>Countries</th></tr></thead><tbody>` +
+  D.data.map(r => `<tr><td>${esc(r.label)}</td><td style="text-align:left;white-space:normal">${esc(r.source)}${r.ext.length ? `<span class="meta" style="display:block">earlier years and gaps: ${esc(r.ext.join("; "))}</span>` : ""}</td><td class="num">${r.tcode}</td><td class="num">${r.first}</td>${D.est_start ? `<td class="num">${r.est}</td>` : ""}<td class="num">${r.last}</td><td class="num">${r.countries}</td></tr>`).join("") + "</tbody>";
 refreshBox();
+if(D.est_start) document.getElementById("estnote").textContent = ` Estimation sample: the models use data from ${D.est_start} onwards (earliest year of a series or ${D.est_start}, whichever is later); the older years are stored but not used.`;
 render();
 
 // ---------- tabs: #models opens the model specifications ----------
