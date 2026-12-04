@@ -189,7 +189,7 @@ TEMPLATE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
   --m1:#2aa8b3; --m2:#d9764a; --m3:#8f84e6; --rw:#7d8a96; --act:#e4eaef; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:14px;line-height:1.5;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
-.wrap>*{min-width:0}
+.wrap>*,#view-lb>*,#view-models>*{min-width:0}
 @media (max-width:600px){td.mdesc{min-width:150px} .chartwrap{padding:8px 6px 2px} h1{font-size:24px}}
 h1{font-family:var(--cond);font-size:28px;margin:0;letter-spacing:.01em;text-wrap:balance}
 h2{font-family:var(--cond);font-size:18px;margin:0 0 4px;text-wrap:balance}
