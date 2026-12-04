@@ -1,10 +1,10 @@
 {
   "downloaded_at": "2026-12-03T08:15:00+00:00",
-  "note": "World Bank rows reused from the 2026-11-11 download (WDI still reported lastupdated 2026-11-11 on 2026-12-03). IMF WEO and FRED re-downloaded 2026-12-03; series extended back with OECD, BIS, BLS, BEA, Fed and IMF historical releases.",
+  "note": "World Bank rows reused from the 2026-11-11 download (WDI still reported lastupdated 2026-11-11 on 2026-12-03). IMF WEO and FRED re-downloaded 2026-12-03; series extended back with OECD, BIS, BLS, BEA, Fed and IMF historical releases. Poland added 2026-12-04 from the same sources (World Bank WDI, IMF WEO, FRED), downloaded 2026-12-04; the other countries' rows are unchanged.",
   "sources": {
     "World Bank WDI": {
       "downloaded_at": "2026-11-11T14:10:28+00:00",
-      "rows": 8547,
+      "rows": 8913,
       "last_updated": {
         "CPI": "2026-11-11",
         "infl": "2026-11-11",
@@ -19,11 +19,11 @@
     },
     "IMF WEO": {
       "downloaded_at": "2026-12-03T08:05:00+00:00",
-      "rows": 1643
+      "rows": 1712
     },
     "FRED": {
       "downloaded_at": "2026-12-03T08:06:00+00:00",
-      "rows": 2400
+      "rows": 2491
     }
   },
   "supplements": [
@@ -2430,7 +2430,123 @@
       "how": "fill",
       "verified": null,
       "status": "failed: URLError"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "strate",
+      "series": "FRED IR3TIB01PLM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "strate",
+      "series": "FRED IRSTCI01PLM156N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "break at seam 1991-1992: not used"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "strate",
+      "series": "FRED INTDSRPLM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2013-04-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "ltrate",
+      "series": "FRED IRLTLT01PLM156N",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 1,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "ltrate",
+      "series": "FRED INTGSBPLM193N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2026-04-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "unemp",
+      "series": "FRED LRHUTTTTPLA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "unemp",
+      "series": "FRED LRUNTTTTPLA156S",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2025-01-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "CPI",
+      "series": "FRED POLCPIALLMINMEI",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "no overlap with base series"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "USDfx",
+      "series": "FRED CCUSMA02PLM618N",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 3,
+      "last_observation": "2026-10-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF GG_DEBT_GDP",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 5,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "gen_govdebt_GDP",
+      "series": "IMF d",
+      "how": "back",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 0,
+      "last_observation": "2024-01-01"
+    },
+    {
+      "ISO3": "POL",
+      "variable": "CA_GDP",
+      "series": "IMF BCA_NGDPD",
+      "how": "fill",
+      "verified": "2026-12-03",
+      "status": "ok",
+      "years_added": 11,
+      "last_observation": "2031-01-01"
     }
   ],
-  "rows": 16265
+  "rows": 16777
 }

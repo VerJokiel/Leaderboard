@@ -412,3 +412,19 @@ AUS,infl,derived from CPI,derived,1950,1959,10,"% change of the CPI, as WDI comp
 NZL,infl,derived from CPI,derived,1916,1959,44,"% change of the CPI, as WDI computes inflation"
 IND,infl,derived from CPI,derived,1958,1959,2,"% change of the CPI, as WDI computes inflation"
 ZAF,infl,derived from CPI,derived,1958,1959,2,"% change of the CPI, as WDI computes inflation"
+POL,CPI,World Bank WDI,base,1970,2025,56,
+POL,M2,World Bank WDI,base,1979,2024,46,
+POL,REER,FRED / BIS,base,1994,2025,32,
+POL,USDfx,World Bank WDI,base,1960,2025,66,
+POL,gen_govdebt_GDP,IMF WEO,base,1995,2026,32,
+POL,infl,World Bank WDI,base,1971,2025,55,
+POL,ltrate,FRED / OECD MEI,base,2001,2025,25,
+POL,nGDP_USD,World Bank WDI,base,1990,2025,36,
+POL,rGDP,World Bank WDI,base,1990,2025,36,
+POL,strate,FRED / OECD MEI,base,1992,2025,34,
+POL,unemp,IMF WEO (World Bank where IMF has no data),base,1990,2026,37,
+POL,strate,FRED IR3TIB01PLM156N,fill,2026,2026,1,"OECD MEI 3-month rate, monthly"
+POL,ltrate,FRED IRLTLT01PLM156N,fill,2026,2026,1,"OECD MEI 10-year yield, monthly"
+POL,USDfx,FRED CCUSMA02PLM618N,back,1957,1959,3,OECD MEI national currency per USD
+POL,gen_govdebt_GDP,IMF GG_DEBT_GDP,back,1990,1994,5,"IMF Global Debt Database, general government"
+POL,CA_GDP,IMF BCA_NGDPD,fill,1980,2026,11,"IMF WEO current account, % of GDP"

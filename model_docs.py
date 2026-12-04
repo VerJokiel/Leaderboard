@@ -186,7 +186,7 @@ Factor \(F_t\): first principal component (EM-PCA, standardised) of the kept pre
 Regional aggregate \(g_t = \sum_{j \in R(i)} \omega_{j,t}\, x_{j,v,t}\), \(\omega\) = nominal GDP in USD shares.
 \[ x_{i,t+l} = c_l + \rho_l\, x_{i,t} + \beta_l F_t + \gamma_l\, g_t + u_{t+l},\qquad l = 1, 2 \]""",
         est=r"""One OLS regression per lead \(l\) (direct forecasting), per country and target. Regions \(R(i)\):
-Americas (USA, CAN, MEX, BRA), Europe (DEU, FRA, ITA, ESP, NLD, GBR, SWE, NOR, CHE, DNK), Asia-Pacific (JPN,
+Americas (USA, CAN, MEX, BRA), Europe (DEU, FRA, ITA, ESP, NLD, GBR, SWE, NOR, CHE, DNK, POL), Asia-Pacific (JPN,
 KOR, AUS, NZL, IND, ZAF). With no predictor left after screening the model keeps own lag and aggregate.""",
         fc=r"""\[ \hat x_{i,T+l} = \hat c_l + \hat\rho_l\, x_{i,T} + \hat\beta_l F_T + \hat\gamma_l\, g_T \]
 from the last year in which target, factor and aggregate are all observed.""",

@@ -45,7 +45,7 @@ COUNTRY = {
     "FRA": "France", "ITA": "Italy", "ESP": "Spain", "NLD": "Netherlands", "GBR": "United Kingdom",
     "SWE": "Sweden", "NOR": "Norway", "CHE": "Switzerland", "DNK": "Denmark", "JPN": "Japan",
     "KOR": "South Korea", "AUS": "Australia", "NZL": "New Zealand", "IND": "India",
-    "ZAF": "South Africa",
+    "ZAF": "South Africa", "POL": "Poland",
 }
 
 

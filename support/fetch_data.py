@@ -41,7 +41,7 @@ COUNTRIES = {  # ISO3: (ISO2, region)
     "USA": ("US", "AME"), "CAN": ("CA", "AME"), "MEX": ("MX", "AME"), "BRA": ("BR", "AME"),
     "DEU": ("DE", "EUR"), "FRA": ("FR", "EUR"), "ITA": ("IT", "EUR"), "ESP": ("ES", "EUR"),
     "NLD": ("NL", "EUR"), "GBR": ("GB", "EUR"), "SWE": ("SE", "EUR"), "NOR": ("NO", "EUR"),
-    "CHE": ("CH", "EUR"), "DNK": ("DK", "EUR"),
+    "CHE": ("CH", "EUR"), "DNK": ("DK", "EUR"), "POL": ("PL", "EUR"),
     "JPN": ("JP", "APAC"), "KOR": ("KR", "APAC"), "AUS": ("AU", "APAC"), "NZL": ("NZ", "APAC"),
     "IND": ("IN", "APAC"), "ZAF": ("ZA", "APAC"),
 }
@@ -69,15 +69,15 @@ VERIFIED = "2026-12-03"
 SEAM_BREAK = 7       # a back extension is dropped if its change at the seam exceeds 7x its median change
                      # (on 2026-12-03 this drops only India debt before 1991: IMF series break 50.8 -> 76.7)
 _C2 = {k: v[0] for k, v in COUNTRIES.items()}
-_HAS = {   # ISO2 codes with the series on FRED (probe of 2026-12-03)
-    "ib_m":  "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA",      # IR3TIB01..M156N
-    "call":  "US CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ IN ZA",  # IRSTCI01..M156N
-    "disc":  "US CA MX BR DE IT ES GB JP KR AU IN ZA",                      # INTDSR..M193N (IMF IFS)
-    "lt_m":  "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA",       # IRLTLT01..M156N
-    "lt_ifs": "US CA MX DE FR IT ES GB JP KR AU IN ZA",                     # INTGSB..M193N (IMF IFS)
-    "u_h":   "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ",          # LRHUTTTT..A156S
-    "u_reg": "US CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA",    # LRUNTTTT..A156S
-    "fx":    "CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ IN ZA",    # CCUSMA02..M618N
+_HAS = {   # ISO2 codes with the series on FRED (probe of 2026-12-03; PL probed 2026-12-04)
+    "ib_m":  "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA PL",      # IR3TIB01..M156N
+    "call":  "US CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ IN ZA PL",  # IRSTCI01..M156N
+    "disc":  "US CA MX BR DE IT ES GB JP KR AU IN ZA PL",                      # INTDSR..M193N (IMF IFS)
+    "lt_m":  "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA PL",       # IRLTLT01..M156N
+    "lt_ifs": "US CA MX DE FR IT ES GB JP KR AU IN ZA PL",                     # INTGSB..M193N (IMF IFS)
+    "u_h":   "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ PL",          # LRHUTTTT..A156S
+    "u_reg": "US CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ ZA PL",    # LRUNTTTT..A156S
+    "fx":    "CA MX BR DE FR IT ES NL GB SE NO CH DK JP KR AU NZ IN ZA PL",    # CCUSMA02..M618N
     "reer_n": "US CA MX DE FR IT ES NL GB SE NO CH DK JP KR AU NZ",         # RN..BIS (narrow)
 }
 _has = lambda k, iso: _C2[iso] in _HAS[k].split()
